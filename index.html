@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EGw+H9qFLq3L/T5T5Tw1Yy/SKexW/o2KJOm3ap6V6fE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#322a70">
+<title>Miteinander</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Miteinander">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#17132b);--ink:light-dark(#1d1838,#f1eefb);--leise:light-dark(#5f5a7a,#b3adcf);--tief:#322a70;--feld:light-dark(#f3f0fc,#231d42);--linie:light-dark(#d9d4ec,#3b3363);--pfirsich:#ffc9b5;--akzent:light-dark(#c9351a,#ff8b70);--knopf:light-dark(#322a70,#ffc9b5);--knopftext:light-dark(#fff,#241c52);--ring:light-dark(#c9351a,#ffc9b5)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",Roboto,-apple-system,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h2{font-size:1.25rem;line-height:1.2;text-wrap:balance}h3{font-size:1.05rem;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:start;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+b,p,span,h2,h3{overflow-wrap:anywhere}small{display:block;color:var(--leise);font-size:.85rem}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Anmeldung */
+#app{display:none}.drin #app{display:block}.drin #start{display:none}
+#start{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:minmax(220px,38vh) 1fr;background:var(--tief)}
+.bild{position:relative;overflow:hidden;color:#fff}.bild svg{position:absolute;inset:0;width:100%;height:100%}
+.bild h1{position:absolute;left:24px;bottom:44px;font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;letter-spacing:-.03em}
+#start-inhalt{background:var(--bg);padding:28px max(24px,env(safe-area-inset-left)) 40px;border-radius:24px 24px 0 0;margin-top:-24px;position:relative;display:grid;gap:14px;align-content:start}
+#start-inhalt>*{width:100%;max-width:460px}
+/* Rahmen */
+#kopf{background:var(--tief);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+#kopf h1{font-size:1.45rem;letter-spacing:-.02em}#kopf .reihe{margin:0;flex-wrap:nowrap}
+#bereich{background:var(--tief);padding:0 16px 12px}#bereich:empty{display:none}
+main{padding:20px 16px calc(100px + env(safe-area-inset-bottom));max-width:1180px;margin:auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+#nav{position:fixed;inset:auto 0 0;display:flex;background:var(--bg);border-top:1px solid var(--linie);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+#nav button{flex:1;display:grid;justify-items:center;gap:2px;padding:8px 2px;min-height:58px;font-size:.82rem;color:var(--leise)}
+#nav button[aria-current]{color:var(--ink);font-weight:700}#nav button[aria-current] .ic{color:var(--akzent);stroke-width:2.4}
+/* Bedienelemente */
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:9px 18px;border-radius:23px;background:var(--knopf);color:var(--knopftext);font-weight:650;border:1.5px solid transparent}
+.knopf .ic{width:18px;height:18px}.knopf:active{transform:scale(.98)}.knopf:disabled{opacity:.55;cursor:progress}
+.still{background:transparent;color:var(--ink);border-color:var(--linie)}.gefahr{background:transparent;color:var(--akzent);border-color:var(--akzent)}
+.hell{background:var(--pfirsich);color:#241c52}.rand{background:transparent;color:#fff;border-color:#ffffff80}
+.link{min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:0 4px}
+.rund{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}main>.reihe{margin-top:0}.reihe>input{flex:1 1 160px}
+.eng{gap:8px}.eng .knopf{padding-inline:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}.chips button{flex:none;min-height:44px;padding:6px 16px;border-radius:22px;border:1.5px solid var(--linie)}
+.chips [aria-pressed=true]{background:var(--pfirsich);color:#241c52;border-color:var(--pfirsich);font-weight:650}#bereich .chips button:not([aria-pressed=true]){color:#fff;border-color:#ffffff66}
+.reiter{display:flex;border-bottom:1px solid var(--linie);gap:4px}.reiter button{flex:1;text-align:center;min-height:46px;color:var(--leise);border-bottom:3px solid transparent}.reiter [aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--akzent)}
+/* Listen */
+.zwei,.spalten{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.kopf>.neben{flex:none}
+.neben{color:var(--leise);font-size:.9rem}.ruhig{color:var(--leise);padding:8px 0;max-width:65ch}
+.liste{border-top:1px solid var(--linie)}
+.zeile{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--linie);padding:6px 0;min-height:60px}
+.mitte{flex:1;display:grid;gap:2px;padding:4px 0;min-height:44px;align-content:center}.zeit{width:74px;flex:none;color:var(--leise);font-size:.88rem;font-variant-numeric:tabular-nums}
+.mit{display:inline-flex;vertical-align:bottom;align-items:center;gap:4px;color:var(--akzent);font-weight:600}.mit .ic{width:18px;height:18px}
+.check{width:44px;height:44px;flex:none;display:grid;place-items:center;position:relative}.check::before{content:"";position:absolute;inset:9px;border:2px solid var(--leise);border-radius:8px}
+.check[aria-checked=true]::before{background:var(--knopf);border-color:var(--knopf)}.check .ic{position:relative;color:var(--knopftext);width:18px;height:18px;stroke-width:3}
+.fertig b{text-decoration:line-through;font-weight:400;color:var(--leise)}
+.warn,.wichtig{color:var(--akzent);font-weight:600}.warn{font-size:.9rem}
+.balken{display:block;height:8px;border-radius:4px;background:var(--feld);overflow:hidden;margin:4px 0 10px}.balken i{display:block;height:100%;background:var(--akzent)}
+.leer{background:var(--feld);border-radius:18px;padding:26px 20px;display:grid;gap:14px;justify-items:start}.leer p{max-width:58ch}
+.hinweis{color:var(--leise);font-size:.93rem;max-width:70ch}.hinweis .ic{vertical-align:-5px}
+.karten{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}.karten button{width:100%;height:100%;background:var(--feld);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start}
+.auszug{color:var(--leise)}.stimme{min-width:52px;min-height:44px;display:flex;gap:3px;align-items:center;justify-content:center;color:var(--leise)}.stimme[aria-pressed=true]{color:var(--akzent);font-weight:700}.stimme[aria-pressed=true] .ic{fill:currentColor}
+.schnell label{font-weight:650}.schnell div{display:flex;gap:8px;margin-top:6px}
+.impuls{background:var(--pfirsich);color:#241c52;border-radius:18px;padding:22px 20px;display:grid;gap:14px;justify-items:start}.impuls p{font-size:1.35rem;line-height:1.25;font-weight:650}.impuls .knopf{background:#322a70;color:#fff}
+.menue button{display:flex;gap:12px;align-items:center;width:100%;min-height:54px;border-bottom:1px solid var(--linie)}.tagkopf{margin:14px 0 6px}
+/* Kalender */
+.kal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.kal>span{color:var(--leise);font-size:.85rem;padding:6px 0}
+.kal button{min-height:48px;border-radius:12px;display:grid;justify-items:center;align-content:center;gap:3px;font-variant-numeric:tabular-nums}.kal .fremd{color:var(--leise);opacity:.65}
+.kal .heute{box-shadow:inset 0 0 0 2px var(--akzent);font-weight:700}.kal [aria-pressed=true]{background:var(--knopf);color:var(--knopftext)}
+.punkte{display:flex;gap:3px;height:6px}.punkte i{width:6px;height:6px;border-radius:50%;background:currentColor}.punkte .g{background:var(--akzent)}.punkte .a{border-radius:1px;background:none;border:1.5px solid currentColor}
+/* Wir */
+.gruss,.zuhoeren,.geldkopf{background:var(--tief);color:#fff;border-radius:22px;padding:24px 20px}.gruss h2{font-size:1.8rem;letter-spacing:-.02em}
+.zuhoeren .neben{color:#d5cff2}.grossfrage{font-size:clamp(1.4rem,5.4vw,2rem);line-height:1.2;font-weight:650;letter-spacing:-.01em;margin:6px 0;text-wrap:balance}
+.dran{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1.5px solid var(--linie);border-radius:16px;padding:10px 16px}.dran p{flex:1 1 180px}.faellig{background:var(--pfirsich);color:#241c52;border-color:transparent}.faellig .knopf{color:#241c52;border-color:#241c5266}
+.wuensche{display:grid;gap:12px;margin-top:6px}.wunsch{background:var(--feld);border-radius:18px;padding:16px;display:grid;gap:6px}
+.lohn{border-top:1.5px dashed var(--linie);padding-top:8px;margin-top:4px}.lohn.frei{background:var(--pfirsich);color:#241c52;border:0;border-radius:12px;padding:10px 12px}
+.status{font-weight:650;font-size:.92rem}.s-offen,.s-erledigt{color:var(--akzent)}.antwort{font-style:italic}
+.naehe{display:flex;gap:4px;padding:3px 0}.naehe i{width:14px;height:14px;border-radius:50%;border:2px solid var(--akzent)}.naehe .an{background:var(--akzent)}
+.runde{text-align:center;display:grid;gap:10px;justify-items:center}.uhr{font-size:4rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.runde .reihe{justify-content:center}
+/* Geld */
+.t-fix{background:#ff8b70}.t-alltag{background:#ffc9b5}.t-schuld{background:#a99df0}.t-ziel{background:#fff}
+.summe{font-size:clamp(2.3rem,11vw,3.4rem);line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stapel{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#ffffff2e;margin:14px 0}
+.geldkopf dl>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.geldkopf dt{display:flex;align-items:center;gap:8px}.geldkopf dt i{width:12px;height:12px;border-radius:3px}.geldkopf dd,.betrag{font-variant-numeric:tabular-nums}
+.fakten{display:grid;gap:8px}.fakten b{font-size:1.2rem}.betrag{text-align:end;font-weight:650;flex:none;max-width:45%}.betrag small{font-weight:400}.verz{color:var(--akzent);font-size:.9rem}
+/* Verbinden */
+.qrkarte{background:var(--pfirsich);color:#241c52;border-radius:22px;padding:22px 20px;display:grid;gap:14px;justify-items:center;text-align:center;align-self:start}.qr{width:min(100%,320px);border-radius:14px;overflow:hidden}.qr svg{display:block}
+.qrkarte .reihe{justify-content:center;margin:0}.qrkarte .knopf{background:#322a70;color:#fff}.qrkarte .still{background:none;color:#241c52;border-color:#241c5266}
+.kamera{display:grid;gap:8px}.kamera video{width:100%;aspect-ratio:1;object-fit:cover;background:#120e26;border-radius:16px}.aus video{display:none}.nummer{font-size:1.7rem;font-weight:700;letter-spacing:.04em;text-align:center;padding:18px 0;font-variant-numeric:tabular-nums}
+/* Dialog und Formular */
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;margin:auto auto 0;border-radius:22px 22px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0d0a1fa6}dialog header{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);padding:12px 10px 8px 20px;z-index:1}
+.inhalt{padding:4px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+form:not(.schnell){display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.feld{display:grid;gap:5px;border:0;margin:0;padding:0}.feld label,.feld legend{font-weight:650;padding:0;margin-bottom:5px}.feld label{margin:0}
+input:not([type=radio],[type=checkbox]),select,textarea{width:100%;min-height:48px;border:1.5px solid var(--linie);border-radius:12px;background:var(--feld);padding:10px 12px;font-size:16px}textarea{resize:vertical}select{appearance:auto}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}.wahl label{position:relative;font-weight:400}.wahl input{position:absolute;opacity:0;inset:0}.wahl span{display:grid;place-items:center;min-height:44px;min-width:44px;padding:6px 14px;border-radius:22px;border:1.5px solid var(--linie)}
+.wahl input:checked+span{background:var(--knopf);color:var(--knopftext);border-color:var(--knopf);font-weight:650}.wahl input:focus-visible+span{outline:3px solid var(--ring);outline-offset:2px}
+.hakenfeld{display:flex;gap:12px;align-items:center;min-height:44px}.hakenfeld input{width:24px;height:24px;accent-color:var(--knopf)}.formfehler{color:var(--akzent);font-weight:600}.formfehler:empty{display:none}form>.reihe{margin:0}
+#meldung{display:none;position:fixed;inset:auto 16px calc(76px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:min(520px,calc(100vw - 32px));border:0;background:#1d1838;color:#fff;border-radius:14px;padding:12px 18px;align-items:center;gap:14px;box-shadow:0 6px 24px #0005;z-index:9}
+#meldung.da{display:flex}#meldung.fehler{background:#9c230d}#meldung button{min-height:44px;color:var(--pfirsich);font-weight:700}
+@media(min-width:760px){.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}.spalten{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}dialog{margin:auto;border-radius:22px}.gruss,.zuhoeren,.geldkopf{padding:34px 32px}
+#start{grid-template:1fr/1fr 1fr}#start-inhalt{border-radius:0;margin:0;padding:8vh 48px;align-content:center}.bild h1{left:48px;bottom:48px}}
+@media(min-width:1000px){.drin #app{padding-left:200px}#nav{inset:0 auto 0 0;width:200px;flex-direction:column;border:0;border-right:1px solid var(--linie);padding:76px 12px;gap:4px}#nav button{flex:none;display:flex;gap:12px;align-items:center;font-size:1rem;padding:8px 14px;border-radius:14px;min-height:50px}#nav button[aria-current]{background:var(--feld)}#meldung{bottom:24px}main{padding-inline:32px}#kopf,#bereich{padding-inline:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="start">
+  <div class="bild"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#322a70" d="M0 0h600v400H0z"/><circle cx="225" cy="110" r="150" fill="#ff8b70"/><circle cx="385" cy="125" r="150" fill="#ffc9b5"/><clipPath id="k"><circle cx="225" cy="110" r="150"/></clipPath><circle cx="385" cy="125" r="150" fill="#c9351a" clip-path="url(#k)"/></svg><h1>Miteinander</h1></div>
+  <div id="start-inhalt"></div>
+</div>
+<div id="app">
+  <header id="kopf"><h1 id="titel"></h1><div class="reihe"><button class="rund" data-a="kontakte" aria-label="QR-Code und Verbindungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2h-2z"/></svg></button><button class="rund" data-a="seite" data-w="konto" aria-label="Konto und Einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 20c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
+  <div id="bereich"></div>
+  <main id="seite"></main>
+  <nav id="nav" aria-label="Bereiche"></nav>
+</div>
+<div id="meldung" role="status" popover="manual"></div>
+<script>
+/* Zentrale Schnittstelle: Module melden sich an und sprechen nur hierüber miteinander. */
+window.Konnektor = (function () {
+  const horcher = {}, aktionen = {}, seiten = {};
+  const K = {
+    VERSION: '1.0.0',
+    melde(name, api) { if (K[name]) throw new Error('Modul doppelt: ' + name); K[name] = api; },
+    seite(name, zeichne) { seiten[name] = zeichne; },
+    zeichneSeite: (name) => seiten[name](),
+    gibtSeite: (name) => Object.hasOwn(seiten, name),
+    aktion(name, fn) { aktionen[name] = fn; },
+    async fuehreAus(name, el, ev) {
+      if (!Object.hasOwn(aktionen, name)) return;
+      try { await aktionen[name](el, ev); }
+      catch (f) { console.error(f); K.ui.meldung(f.message || 'Das hat nicht geklappt.', true); }
+    },
+    bei(ereignis, fn) { (horcher[ereignis] ||= []).push(fn); },
+    sende(ereignis, wert) { for (const fn of horcher[ereignis] || []) fn(wert); },
+  };
+  return K;
+})();
+
+/* Verschlüsselung: Tresor auf dem Gerät und Pakete zwischen zwei Konten. Nutzt nur WebCrypto. */
+(function (K) {
+  const te = new TextEncoder(), td = new TextDecoder();
+  const S = () => crypto.subtle;
+  const RUNDEN = 600000;
+  const zufall = (n) => crypto.getRandomValues(new Uint8Array(n));
+
+  function b64(bytes) {
+    let s = ''; const u = new Uint8Array(bytes);
+    for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  const unb64 = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  const sha = async (text) => new Uint8Array(await S().digest('SHA-256', te.encode(text)));
+  const kurz = async (text) => b64((await sha(text)).slice(0, 12));
+
+  /* --- Tresor --- */
+  async function tresorSchluessel(passphrase, salz, runden) {
+    const roh = await S().importKey('raw', te.encode(passphrase.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    return S().deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: unb64(salz), iterations: runden },
+      roh, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function versiegle(schluessel, objekt, kopf) {
+    const iv = zufall(12);
+    const ct = await S().encrypt({ name: 'AES-GCM', iv, additionalData: te.encode(kopf) }, schluessel, te.encode(JSON.stringify(objekt)));
+    return { iv: b64(iv), ct: b64(ct) };
+  }
+  async function oeffne(schluessel, iv, ct, kopf) {
+    const klar = await S().decrypt({ name: 'AES-GCM', iv: unb64(iv), additionalData: te.encode(kopf) }, schluessel, unb64(ct));
+    return JSON.parse(td.decode(klar));
+  }
+
+  /* --- Identität. pub = X und Y des Punktes ohne führendes 0x04, 86 Zeichen --- */
+  const EC = { name: 'ECDH', namedCurve: 'P-256' };
+  const idVon = (pub) => kurz('id|' + pub);
+  async function neueIdentitaet() {
+    const paar = await S().generateKey(EC, true, ['deriveBits']);
+    const roh = new Uint8Array(await S().exportKey('raw', paar.publicKey));
+    const pub = b64(roh.slice(1));
+    return { priv: await S().exportKey('jwk', paar.privateKey), pub, id: await idVon(pub) };
+  }
+  function ladePub(pub) {
+    const roh = unb64(pub);
+    if (roh.length !== 64) throw new Error('Der Schlüssel im Code ist unvollständig.');
+    const ganz = new Uint8Array(65); ganz[0] = 4; ganz.set(roh, 1);
+    return S().importKey('raw', ganz, EC, false, []);
+  }
+  const raumVon = async (a, b) => 'r_' + await kurz('raum|' + [a, b].sort().join('|'));
+  async function sicherheitsnummer(pubA, pubB) {
+    const h = new DataView((await sha('nummer|' + [pubA, pubB].sort().join('|'))).buffer);
+    return Array.from({ length: 6 }, (_, i) => String(h.getUint32(i * 4) % 100000).padStart(5, '0')).join(' ');
+  }
+
+  /* --- Pakete: WIRP1.absender.salz.iv.chiffrat --- */
+  async function paketSchluessel(priv, pub, salz, von, an) {
+    const eigen = await S().importKey('jwk', priv, EC, false, ['deriveBits']);
+    const bits = await S().deriveBits({ name: 'ECDH', public: await ladePub(pub) }, eigen, 256);
+    const hk = await S().importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+    return S().deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: unb64(salz), info: te.encode(`miteinander-paket-1|${von}|${an}`) },
+      hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function packe(ich, kontakt, inhalt) {
+    const salz = b64(zufall(16));
+    const k = await paketSchluessel(ich.priv, kontakt.pub, salz, ich.id, kontakt.id);
+    const { iv, ct } = await versiegle(k, inhalt, `WIRP1|${ich.id}|${kontakt.id}`);
+    return ['WIRP1', ich.id, salz, iv, ct].join('.');
+  }
+  const PAKET = /WIRP1\.([\w-]{16})\.([\w-]{22})\.([\w-]{16})\.([\w-]+)/;
+  function lesePaketkopf(text) {
+    const m = PAKET.exec(String(text).replace(/\s+/g, ''));
+    return m && { von: m[1], salz: m[2], iv: m[3], ct: m[4] };
+  }
+  async function entpacke(ich, kontakt, p) {
+    try {
+      const k = await paketSchluessel(ich.priv, kontakt.pub, p.salz, kontakt.id, ich.id);
+      return await oeffne(k, p.iv, p.ct, `WIRP1|${kontakt.id}|${ich.id}`);
+    } catch { throw new Error('Das Paket ist beschädigt oder nicht für dieses Konto bestimmt.'); }
+  }
+
+  /* --- Kontaktcode im QR: WIR1.pub.name --- */
+  const karte = (ich) => `WIR1.${ich.pub}.${b64(te.encode(ich.name))}`;
+  async function leseKarte(text) {
+    const m = /WIR1\.([\w-]{86})\.([\w-]{1,120})/.exec(String(text).replace(/\s+/g, ''));
+    if (!m) throw new Error('Das ist kein Kontaktcode aus dieser App.');
+    let name;
+    try { await ladePub(m[1]); name = td.decode(unb64(m[2])).trim().slice(0, 24); }
+    catch { throw new Error('Der Kontaktcode ist beschädigt.'); }
+    return { pub: m[1], id: await idVon(m[1]), name: name || 'Ohne Namen' };
+  }
+
+  K.melde('krypto', { RUNDEN, zufall, b64, tresorSchluessel, versiegle, oeffne, neueIdentitaet, raumVon,
+    sicherheitsnummer, packe, lesePaketkopf, entpacke, karte, leseKarte });
+})(window.Konnektor);
+
+/* Konten, verschlüsselter Tresor im LocalStorage und feldweiser Abgleich der Einträge. */
+(function (K) {
+  const FORMAT = 1, LISTE = 'miteinander.konten', TRESOR = 'miteinander.tresor.';
+  /* Erlaubte Felder je Eintragstyp. s=Text, n=Zahl, b=Ja/Nein, d=Datum, z=Uhrzeit */
+  const SCHEMA = {
+    aufgabe: { titel: 's', projekt: 's', kategorie: 's', faellig: 'd', wichtig: 'b', notiz: 's', fertig: 'b' },
+    termin: { titel: 's', datum: 'd', von: 'z', bis: 'z', ort: 's', art: 's', wiederholung: 's', notiz: 's' },
+    idee: { text: 's', thema: 's' },
+    notiz: { titel: 's', text: 's', kategorie: 's' },
+    tagebuch: { datum: 'd', stimmung: 'n', text: 's' },
+    raum: { art: 's', takt: 'n', zuletzt: 'd' },
+    checkin: { datum: 'd', naehe: 'n', gut: 's', wunsch: 's' },
+    wunsch: { titel: 's', text: 's', belohnung: 's', fuer: 's', status: 's', antwort: 's' },
+    geld: { name: 's', gruppe: 's', kategorie: 's', betrag: 'n', rhythmus: 's', rest: 'n', zins: 'n', ziel: 'n', gespart: 'n', bis: 'd', verzichtbar: 'b' },
+  };
+  const NIE_TEILEN = new Set(['tagebuch']);
+  const PRUEFE = {
+    s: (v) => typeof v === 'string' && v.length <= 20000,
+    n: (v) => v === null || (typeof v === 'number' && Number.isFinite(v)),
+    b: (v) => typeof v === 'boolean',
+    d: (v) => v === '' || (typeof v === 'string' && /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v)),
+    z: (v) => v === '' || (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v)),
+  };
+  const feldart = (typ, f) => f === 'weg' ? 'b'
+    : typ === 'idee' && /^stimme_[\w-]{16}$/.test(f) ? 'b'
+    : Object.hasOwn(SCHEMA[typ], f) ? SCHEMA[typ][f] : null;
+
+  let z = null, schluessel = null, huelle = null, schlange = Promise.resolve(), uhr = 0;
+
+  const konten = () => { try { return JSON.parse(localStorage.getItem(LISTE)) || []; } catch { return []; } };
+  const setzeKonten = (l) => localStorage.setItem(LISTE, JSON.stringify(l));
+  const jetzt = () => (uhr = Math.max(Date.now(), uhr + 1));
+
+  async function lege_an(name, passphrase) {
+    const ident = await K.krypto.neueIdentitaet();
+    const salz = K.krypto.b64(K.krypto.zufall(16));
+    schluessel = await K.krypto.tresorSchluessel(passphrase, salz, K.krypto.RUNDEN);
+    huelle = { format: FORMAT, id: ident.id, name, salz, runden: K.krypto.RUNDEN };
+    z = { konto: { ...ident, name }, kontakte: [], eintraege: {} };
+    await speichere();
+    setzeKonten([...konten(), { id: ident.id, name }]);
+    navigator.storage?.persist?.().catch(() => {});
+  }
+  function leseHuelle(id) {
+    const roh = localStorage.getItem(TRESOR + id);
+    if (!roh) throw new Error('Zu diesem Konto liegen auf dem Gerät keine Daten.');
+    const h = JSON.parse(roh);
+    if (h.format > FORMAT) throw new Error('Diese Daten stammen aus einer neueren Version. Bitte aktualisiere die App.');
+    return h;
+  }
+  async function entsperre(id, passphrase) {
+    const h = leseHuelle(id);
+    const k = await K.krypto.tresorSchluessel(passphrase, h.salz, h.runden);
+    let inhalt;
+    try { inhalt = await K.krypto.oeffne(k, h.iv, h.ct, 'tresor|' + h.id); }
+    catch { throw new Error('Die Passphrase stimmt nicht.'); }
+    schluessel = k; z = inhalt;
+    huelle = { format: h.format, id: h.id, name: h.name, salz: h.salz, runden: h.runden };
+    for (const e of Object.values(z.eintraege)) for (const t of Object.values(e.t)) uhr = Math.max(uhr, t);
+  }
+  function sperre() { z = schluessel = huelle = null; }
+
+  /* Schreibvorgänge laufen nacheinander, damit nie ein älterer Stand gewinnt. */
+  function speichere() {
+    const lauf = schlange.then(async () => {
+      if (!z) return;
+      const h = huelle, siegel = await K.krypto.versiegle(schluessel, z, 'tresor|' + h.id);
+      try { localStorage.setItem(TRESOR + h.id, JSON.stringify({ ...h, ...siegel, stand: Date.now() })); }
+      catch { throw new Error('Speichern fehlgeschlagen: Der Gerätespeicher ist voll. Exportiere jetzt eine Sicherung.'); }
+    });
+    schlange = lauf.catch(() => {});
+    return lauf;
+  }
+  async function wechslePassphrase(alt, neu) {
+    const id = huelle.id, h = leseHuelle(id);
+    const kAlt = await K.krypto.tresorSchluessel(alt, h.salz, h.runden);
+    try { await K.krypto.oeffne(kAlt, h.iv, h.ct, 'tresor|' + id); } catch { throw new Error('Die bisherige Passphrase stimmt nicht.'); }
+    const salz = K.krypto.b64(K.krypto.zufall(16));
+    const k = await K.krypto.tresorSchluessel(neu, salz, K.krypto.RUNDEN);
+    await schlange;
+    schluessel = k; huelle = { ...huelle, salz, runden: K.krypto.RUNDEN };
+    await speichere();
+  }
+
+  /* --- Einträge --- */
+  const hole = (id) => Object.hasOwn(z.eintraege, id) ? z.eintraege[id] : null;
+  const alle = (typ) => Object.values(z.eintraege).filter((e) => e.typ === typ && !e.d.weg);
+  const merkeOffen = (raum) => { const k = z.kontakte.find((x) => x.raum === raum); if (k) k.offen = true; };
+  async function sichere(typ, felder, { id, raum = null } = {}) {
+    if (raum && NIE_TEILEN.has(typ)) raum = null;
+    id ||= 'e' + Array.from(K.krypto.zufall(12), (b) => b.toString(16).padStart(2, '0')).join('');
+    let e = hole(id);
+    if (!e) e = z.eintraege[id] = { id, typ, raum, von: z.konto.id, d: {}, t: {} };
+    else if (!e.raum && raum) e.raum = raum;
+    const t = jetzt();
+    for (const [f, w] of Object.entries(felder)) {
+      const art = feldart(typ, f);
+      if (!art || !PRUEFE[art](w)) throw new Error('Ungültige Eingabe: ' + f);
+      if (e.d[f] !== w) { e.d[f] = w; e.t[f] = t; }
+    }
+    if (e.raum) merkeOffen(e.raum);
+    await speichere();
+    K.sende('daten');
+    return e;
+  }
+  const loesche = (id) => sichere(hole(id).typ, { weg: true }, { id });
+
+  /* --- Abgleich --- */
+  const fuerRaum = (raum) => Object.values(z.eintraege).filter((e) => e.raum === raum && !NIE_TEILEN.has(e.typ));
+  const ID = /^(e[0-9a-f]{24}|raum_r_[\w-]{16})$/;
+  function pruefeEintrag(e, raum, kontakt) {
+    if (!e || typeof e !== 'object' || !ID.test(e.id) || !Object.hasOwn(SCHEMA, e.typ) || NIE_TEILEN.has(e.typ)) return false;
+    if (e.id.startsWith('raum_') && e.id !== 'raum_' + raum) return false;
+    if (e.von !== kontakt.id && e.von !== z.konto.id) return false;
+    return !!e.d && !!e.t && typeof e.d === 'object' && typeof e.t === 'object';
+  }
+  async function mische(kontakt, liste) {
+    if (!Array.isArray(liste)) throw new Error('Das Paket hat ein unbekanntes Format.');
+    const grenze = Date.now() + 864e5, erg = { neu: 0, geaendert: 0, abgelehnt: 0 };
+    const zuSpaet = liste.some((e) => e?.t && Object.values(e.t).some((t) => t > grenze));
+    if (zuSpaet) throw new Error('Die Uhren beider Geräte weichen stark ab. Prüft Datum und Uhrzeit und sendet das Paket neu.');
+    for (const e of liste) {
+      const alt = e && typeof e.id === 'string' ? hole(e.id) : null;
+      if (!pruefeEintrag(e, kontakt.raum, kontakt) || (alt && (alt.raum !== kontakt.raum || alt.typ !== e.typ))) { erg.abgelehnt++; continue; }
+      const ziel = alt || { id: e.id, typ: e.typ, raum: kontakt.raum, von: e.von, d: {}, t: {} };
+      let anders = false;
+      for (const f of Object.keys(e.d)) {
+        const art = feldart(e.typ, f), t = e.t[f], w = e.d[f];
+        if (!art || !PRUEFE[art](w) || !Number.isSafeInteger(t) || t < 0) continue;
+        const tAlt = ziel.t[f] ?? -1;
+        if (t > tAlt || (t === tAlt && JSON.stringify(w) > JSON.stringify(ziel.d[f]))) {
+          if (ziel.d[f] !== w) anders = true;
+          ziel.d[f] = w; ziel.t[f] = t; uhr = Math.max(uhr, t);
+        }
+      }
+      if (!Object.keys(ziel.t).length) { erg.abgelehnt++; continue; }
+      if (!alt) { z.eintraege[e.id] = ziel; if (!ziel.d.weg) erg.neu++; } else if (anders) erg.geaendert++;
+    }
+    kontakt.eingang = Date.now();
+    await speichere();
+    K.sende('daten');
+    return erg;
+  }
+
+  /* --- Kontakte --- */
+  async function neuerKontakt(karte) {
+    if (karte.id === z.konto.id) throw new Error('Das ist dein eigener Code. Scanne den Code der anderen Person.');
+    if (z.kontakte.some((k) => k.id === karte.id)) throw new Error(`Mit ${karte.name} bist du bereits verbunden.`);
+    const k = { ...karte, raum: await K.krypto.raumVon(z.konto.id, karte.id), seit: Date.now(), offen: true };
+    z.kontakte.push(k);
+    await speichere(); K.sende('daten');
+    return k;
+  }
+  async function entferneKontakt(id) {
+    const k = z.kontakte.find((x) => x.id === id);
+    for (const e of Object.values(z.eintraege)) if (e.raum === k.raum) delete z.eintraege[e.id];
+    z.kontakte = z.kontakte.filter((x) => x !== k);
+    await speichere(); K.sende('daten');
+  }
+
+  /* --- Sicherung: enthält nur den bereits verschlüsselten Tresor --- */
+  async function sicherung() { await schlange; return JSON.stringify({ art: 'miteinander-sicherung', tresor: leseHuelle(huelle.id) }); }
+  function pruefeSicherung(text) {
+    let s; try { s = JSON.parse(text); } catch { s = null; }
+    const t = s?.art === 'miteinander-sicherung' ? s.tresor : null;
+    if (!t || !/^[\w-]{16}$/.test(t.id) || typeof t.name !== 'string' || typeof t.ct !== 'string' || typeof t.iv !== 'string'
+      || typeof t.salz !== 'string' || !Number.isSafeInteger(t.runden) || t.runden < 1 || t.runden > 5e6) throw new Error('Das ist keine Sicherung aus dieser App.');
+    if (t.format > FORMAT) throw new Error('Die Sicherung stammt aus einer neueren Version. Bitte aktualisiere zuerst die App.');
+    return { tresor: t, vorhanden: konten().some((k) => k.id === t.id) };
+  }
+  function spieleEin(t) {
+    localStorage.setItem(TRESOR + t.id, JSON.stringify(t));
+    setzeKonten([...konten().filter((k) => k.id !== t.id), { id: t.id, name: t.name.slice(0, 24) }]);
+  }
+  async function loescheKonto() {
+    const id = huelle.id; await schlange; sperre();
+    localStorage.removeItem(TRESOR + id); setzeKonten(konten().filter((k) => k.id !== id));
+  }
+
+  K.melde('speicher', { konten, legeAn: lege_an, entsperre, sperre, speichere, wechslePassphrase, hole, alle, sichere, loesche,
+    fuerRaum, mische, neuerKontakt, entferneKontakt, sicherung, pruefeSicherung, spieleEin, loescheKonto,
+    offen: () => !!z, ich: () => z.konto, kontakte: () => z.kontakte,
+    istEigenerTresor: (key) => !!huelle && key === TRESOR + huelle.id });
+})(window.Konnektor);
+
+/* QR-Code erzeugen: Byte-Modus, Fehlerkorrektur L, Versionen 1 bis 9. */
+(function (K) {
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) { EXP[i] = EXP[i + 255] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+  const mal = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+
+  /* [EC-Bytes je Block, Anzahl Blöcke, Datenbytes je Block] */
+  const BAU = [, [7, 1, 19], [10, 1, 34], [15, 1, 55], [20, 1, 80], [26, 1, 108], [18, 2, 68], [20, 2, 78], [24, 2, 97], [30, 2, 116]];
+  const AUSR = [, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46]];
+  const MASKE = [
+    (r, c) => (r + c) % 2 === 0, (r) => r % 2 === 0, (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+    (r, c) => ((r >> 1) + Math.floor(c / 3)) % 2 === 0, (r, c) => (r * c) % 2 + (r * c) % 3 === 0,
+    (r, c) => ((r * c) % 2 + (r * c) % 3) % 2 === 0, (r, c) => ((r + c) % 2 + (r * c) % 3) % 2 === 0,
+  ];
+  function formatBits(maske) { /* L = 01 */
+    let d = (1 << 3) | maske, r = d << 10;
+    for (let i = 14; i >= 10; i--) if (r >> i & 1) r ^= 0x537 << (i - 10);
+    return (d << 10 | r) ^ 0x5412;
+  }
+  function versionBits(v) {
+    let r = v << 12;
+    for (let i = 17; i >= 12; i--) if (r >> i & 1) r ^= 0x1f25 << (i - 12);
+    return v << 12 | r;
+  }
+  /* Positionen der 15 Formatbits, Bit 0 zuerst, beide Kopien */
+  function formatPlaetze(n) {
+    const a = [], b = [];
+    for (let i = 0; i < 15; i++) {
+      a.push(i < 6 ? [i, 8] : i < 8 ? [i + 1, 8] : i === 8 ? [8, 7] : [8, 14 - i]);
+      b.push(i < 8 ? [8, n - 1 - i] : [n - 15 + i, 8]);
+    }
+    return [a, b];
+  }
+  /* Feste Muster: liefert Matrix (0/1) und Karte der belegten Felder */
+  function geruest(v) {
+    const n = 17 + 4 * v, m = Array.from({ length: n }, () => new Uint8Array(n)), fest = Array.from({ length: n }, () => new Uint8Array(n));
+    const setze = (r, c, w) => { if (r >= 0 && c >= 0 && r < n && c < n) { m[r][c] = w ? 1 : 0; fest[r][c] = 1; } };
+    for (let i = 0; i < n; i++) { setze(6, i, i % 2 === 0); setze(i, 6, i % 2 === 0); }
+    for (const [zr, zc] of [[3, 3], [3, n - 4], [n - 4, 3]])
+      for (let r = -4; r <= 4; r++) for (let c = -4; c <= 4; c++) { const a = Math.max(Math.abs(r), Math.abs(c)); setze(zr + r, zc + c, a !== 2 && a !== 4); }
+    const p = AUSR[v], l = p.length - 1;
+    p.forEach((zr, i) => p.forEach((zc, j) => {
+      if ((i === 0 && j === 0) || (i === 0 && j === l) || (i === l && j === 0)) return;
+      for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) setze(zr + r, zc + c, Math.max(Math.abs(r), Math.abs(c)) !== 1);
+    }));
+    for (const kopie of formatPlaetze(n)) for (const [r, c] of kopie) setze(r, c, 0);
+    setze(n - 8, 8, 1);
+    if (v >= 7) for (let i = 0, b = versionBits(v); i < 18; i++) { const r = Math.floor(i / 3), c = n - 11 + i % 3; setze(r, c, b >> i & 1); setze(c, r, b >> i & 1); }
+    return { n, m, fest };
+  }
+  /* Reihenfolge der Datenfelder im Zickzack von rechts unten */
+  function* weg(n, fest) {
+    let hoch = true;
+    for (let c = n - 1; c > 0; c -= 2) {
+      if (c === 6) c--;
+      for (let i = 0; i < n; i++) { const r = hoch ? n - 1 - i : i; for (const s of [c, c - 1]) if (!fest[r][s]) yield [r, s]; }
+      hoch = !hoch;
+    }
+  }
+  function ecBytes(daten, anzahl) {
+    let g = [1];
+    for (let i = 0; i < anzahl; i++) { const h = new Array(g.length + 1).fill(0); g.forEach((x, j) => { h[j] ^= x; h[j + 1] ^= mal(x, EXP[i]); }); g = h; }
+    const r = [...daten, ...new Array(anzahl).fill(0)];
+    for (let i = 0; i < daten.length; i++) { const f = r[i]; if (f) g.forEach((x, j) => { r[i + j] ^= mal(x, f); }); }
+    return r.slice(daten.length);
+  }
+  function strafe(m, n) {
+    let s = 0, dunkel = 0;
+    const linie = (hol) => {
+      let lauf = 0, vor = -1, bits = 0;
+      for (let i = 0; i < n; i++) {
+        const w = hol(i);
+        if (w === vor) { lauf++; if (lauf === 5) s += 3; else if (lauf > 5) s++; } else { lauf = 1; vor = w; }
+        bits = (bits << 1 | w) & 0x7ff;
+        if (i >= 10 && (bits === 0x5d0 || bits === 0x05d)) s += 40;
+      }
+    };
+    for (let i = 0; i < n; i++) { linie((j) => m[i][j]); linie((j) => m[j][i]); }
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      dunkel += m[r][c];
+      if (r && c && m[r][c] === m[r - 1][c] && m[r][c] === m[r][c - 1] && m[r][c] === m[r - 1][c - 1]) s += 3;
+    }
+    return s + Math.floor(Math.abs(dunkel * 20 / (n * n) - 10)) * 10;
+  }
+  function erzeuge(text, festeMaske) {
+    const bytes = new TextEncoder().encode(text);
+    const v = BAU.findIndex((b, i) => i && b[1] * b[2] >= bytes.length + 2);
+    if (v < 1) throw new Error('Der Text ist zu lang für einen QR-Code.');
+    const [ec, blk, je] = BAU[v], platz = blk * je;
+    let bits = '0100' + bytes.length.toString(2).padStart(8, '0');
+    for (const b of bytes) bits += b.toString(2).padStart(8, '0');
+    bits += '0000';
+    const daten = bits.match(/.{8}/g).map((x) => parseInt(x, 2));
+    for (let i = 0; daten.length < platz; i++) daten.push(i % 2 ? 0x11 : 0xec);
+    const d = [], e = [];
+    for (let i = 0; i < blk; i++) { d.push(daten.slice(i * je, (i + 1) * je)); e.push(ecBytes(d[i], ec)); }
+    const strom = [];
+    for (let i = 0; i < je; i++) for (const b of d) strom.push(b[i]);
+    for (let i = 0; i < ec; i++) for (const b of e) strom.push(b[i]);
+    let best = null;
+    for (let maske = 0; maske < 8; maske++) {
+      if (festeMaske !== undefined && maske !== festeMaske) continue;
+      const { n, m, fest } = geruest(v); let i = 0;
+      for (const [r, c] of weg(n, fest)) { const bit = i < strom.length * 8 ? strom[i >> 3] >> (7 - i % 8) & 1 : 0; m[r][c] = bit ^ MASKE[maske](r, c); i++; }
+      const f = formatBits(maske);
+      for (const kopie of formatPlaetze(n)) kopie.forEach(([r, c], j) => { m[r][c] = f >> j & 1; });
+      const s = strafe(m, n);
+      if (!best || s < best.s) best = { s, m, n };
+    }
+    return best.m;
+  }
+  function svg(text) {
+    const m = erzeuge(text), n = m.length; let p = '';
+    m.forEach((z, r) => z.forEach((w, c) => { if (w) p += `M${c + 4} ${r + 4}h1v1h-1z`; }));
+    return `<svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="Dein QR-Code" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n + 8}v${n + 8}H0z"/><path fill="#000" d="${p}"/></svg>`;
+  }
+  K.melde('qr', { erzeuge, svg, EXP, LOG, mal, BAU, MASKE, formatBits, formatPlaetze, geruest, weg });
+})(window.Konnektor);
+
+/* QR-Code aus Bilddaten lesen (Versionen 1 bis 9, Fehlerkorrektur L). Ergänzt Geräte ohne BarcodeDetector, etwa iPhones. */
+(function (K) {
+  /* Helligkeitsschwelle aus der Umgebung, damit Schatten nicht stören */
+  function schwarzweiss(rgba, b, h) {
+    const g = new Uint8Array(b * h), s = new Float64Array((b + 1) * (h + 1)), aus = new Uint8Array(b * h);
+    for (let y = 0; y < h; y++) { let z = 0; for (let x = 0; x < b; x++) {
+      const i = y * b + x, j = i * 4; g[i] = (rgba[j] * 77 + rgba[j + 1] * 150 + rgba[j + 2] * 29) >> 8;
+      z += g[i]; s[(y + 1) * (b + 1) + x + 1] = s[y * (b + 1) + x + 1] + z;
+    } }
+    const r = Math.max(8, Math.min(b, h) >> 3);
+    for (let y = 0; y < h; y++) for (let x = 0; x < b; x++) {
+      const x0 = Math.max(0, x - r), x1 = Math.min(b, x + r + 1), y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1);
+      const m = (s[y1 * (b + 1) + x1] - s[y0 * (b + 1) + x1] - s[y1 * (b + 1) + x0] + s[y0 * (b + 1) + x0]) / ((x1 - x0) * (y1 - y0));
+      aus[y * b + x] = g[y * b + x] < m * 0.92 ? 1 : 0;
+    }
+    return aus;
+  }
+  const passt = (l) => { const m = (l[0] + l[1] + l[2] + l[3] + l[4]) / 7;
+    return m >= 1 && Math.abs(l[2] - 3 * m) < 1.6 * m && [0, 1, 3, 4].every((i) => Math.abs(l[i] - m) < 0.75 * m) ? m : 0; };
+
+  /* Läuft vom Mittelpunkt in beide Richtungen und prüft das Verhältnis 1:1:3:1:1 */
+  function kreuz(sw, b, h, x, y, dx, dy) {
+    const l = [0, 0, 0, 0, 0], bei = (i) => { const px = x + dx * i, py = y + dy * i; return px < 0 || py < 0 || px >= b || py >= h ? -1 : sw[py * b + px]; };
+    if (bei(0) !== 1) return null;
+    let i = 0, j = -1;
+    while (bei(i) === 1) { l[2]++; i++; } const e1 = i; while (bei(i) === 0) { l[3]++; i++; } while (bei(i) === 1) { l[4]++; i++; }
+    while (bei(j) === 1) { l[2]++; j--; } const e0 = j; while (bei(j) === 0) { l[1]++; j--; } while (bei(j) === 1) { l[0]++; j--; }
+    const m = passt(l);
+    return m ? { m, versatz: (e0 + e1) / 2 } : null;
+  }
+  function sucher(sw, b, h) {
+    const f = [];
+    for (let y = 0; y < h; y++) {
+      let start = 0; const l = [];
+      for (let x = 1; x <= b; x++) {
+        if (x < b && sw[y * b + x] === sw[y * b + x - 1]) continue;
+        l.push(x - start); start = x;
+        if (l.length < 5 || !sw[y * b + x - 1]) continue;
+        const t = l.slice(-5); if (!passt(t)) continue;
+        const cx = Math.round(x - t[4] - t[3] - t[2] / 2 - 0.5);
+        const v = kreuz(sw, b, h, cx, y, 0, 1); if (!v) continue;
+        const cy = Math.round(y + v.versatz), w = kreuz(sw, b, h, cx, cy, 1, 0); if (!w) continue;
+        const p = { x: cx + w.versatz + 0.5, y: y + v.versatz + 0.5, m: (v.m + w.m) / 2, n: 1 };
+        const q = f.find((o) => Math.hypot(o.x - p.x, o.y - p.y) < 3 * o.m);
+        if (q) { for (const k of ['x', 'y', 'm']) q[k] = (q[k] * q.n + p[k]) / (q.n + 1); q.n++; } else f.push(p);
+      }
+    }
+    return f.filter((p) => p.n > 1).sort((p, q) => q.n - p.n).slice(0, 7);
+  }
+  function dreier(f) {
+    const aus = [], d = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+    for (const e of f) for (let i = 0; i < f.length; i++) for (let j = i + 1; j < f.length; j++) {
+      let p = f[i], q = f[j]; if (p === e || q === e) continue;
+      const a = d(e, p), c = d(e, q), kos = Math.abs(((p.x - e.x) * (q.x - e.x) + (p.y - e.y) * (q.y - e.y)) / (a * c));
+      const groesse = Math.max(e.m, p.m, q.m) / Math.min(e.m, p.m, q.m), schief = Math.max(a, c) / Math.min(a, c);
+      if (kos > 0.4 || groesse > 1.8 || schief > 1.6) continue;
+      if ((p.x - e.x) * (q.y - e.y) - (p.y - e.y) * (q.x - e.x) < 0) [p, q] = [q, p];
+      aus.push({ lo: e, ro: p, lu: q, note: kos + groesse + schief });
+    }
+    return aus.sort((p, q) => p.note - q.note).slice(0, 6);
+  }
+  /* Projektive Abbildung aus vier Punktpaaren (Gauß-Elimination) */
+  function abbildung(von, nach) {
+    const A = [];
+    von.forEach(([u, v], i) => { const [x, y] = nach[i]; A.push([u, v, 1, 0, 0, 0, -u * x, -v * x, x], [0, 0, 0, u, v, 1, -u * y, -v * y, y]); });
+    for (let i = 0; i < 8; i++) {
+      let p = i; for (let r = i + 1; r < 8; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r;
+      [A[i], A[p]] = [A[p], A[i]]; if (Math.abs(A[i][i]) < 1e-9) return null;
+      for (let r = 0; r < 8; r++) if (r !== i) { const k = A[r][i] / A[i][i]; for (let c = i; c < 9; c++) A[r][c] -= k * A[i][c]; }
+    }
+    const h = A.map((z, i) => z[8] / z[i]);
+    return (u, v) => { const w = h[6] * u + h[7] * v + 1; return [(h[0] * u + h[1] * v + h[2]) / w, (h[3] * u + h[4] * v + h[5]) / w]; };
+  }
+  function ausrichtung(sw, b, h, t, n) {
+    const k = n - 7, ex = [(t.ro.x - t.lo.x) / k, (t.ro.y - t.lo.y) / k], ey = [(t.lu.x - t.lo.x) / k, (t.lu.y - t.lo.y) / k];
+    const mx = t.lo.x + (ex[0] + ey[0]) * (n - 10), my = t.lo.y + (ex[1] + ey[1]) * (n - 10), m = Math.hypot(...ex), r = Math.ceil(m * 5), schritt = Math.max(1, m / 4);
+    const liste = [];
+    for (let dy = -r; dy <= r; dy += schritt) for (let dx = -r; dx <= r; dx += schritt) {
+      let s = 0;
+      for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
+        const x = Math.floor(mx + dx + ex[0] * j + ey[0] * i), y = Math.floor(my + dy + ex[1] * j + ey[1] * i);
+        if (x >= 0 && y >= 0 && x < b && y < h && sw[y * b + x] === (Math.max(Math.abs(i), Math.abs(j)) !== 1 ? 1 : 0)) s++;
+      }
+      if (s >= 21) liste.push({ x: mx + dx, y: my + dy, s });
+    }
+    if (!liste.length) return null;
+    const top = Math.max(...liste.map((p) => p.s)), nah = (p) => Math.hypot(p.x - mx, p.y - my);
+    const kern = liste.filter((p) => p.s === top).sort((p, q) => nah(p) - nah(q))[0];
+    const g = liste.filter((p) => p.s >= top - 1 && Math.hypot(p.x - kern.x, p.y - kern.y) < m * 1.2);
+    return { x: g.reduce((a, p) => a + p.x, 0) / g.length, y: g.reduce((a, p) => a + p.y, 0) / g.length };
+  }
+  /* Reed-Solomon: Berlekamp-Massey, Chien-Suche, Forney. Korrigiert an Ort und Stelle. */
+  function korrigiere(c, ec) {
+    const { EXP, LOG, mal } = K.qr, n = c.length, wert = (p, x) => p.reduceRight((a, k) => mal(a, x) ^ k, 0);
+    const syn = Array.from({ length: ec }, (_, i) => c.reduce((a, k) => mal(a, EXP[i]) ^ k, 0));
+    if (syn.every((s) => !s)) return true;
+    let L = [1], B = [1], g = 0, m = 1, bb = 1;
+    for (let i = 0; i < ec; i++) {
+      let d = syn[i]; for (let j = 1; j <= g; j++) d ^= mal(L[j] || 0, syn[i - j]);
+      if (!d) { m++; continue; }
+      const T = L.slice(), k = mal(d, EXP[255 - LOG[bb]]);
+      B.forEach((x, j) => { L[j + m] = (L[j + m] || 0) ^ mal(k, x); });
+      for (let j = 0; j < L.length; j++) L[j] ||= 0;
+      if (2 * g <= i) { g = i + 1 - g; B = T; bb = d; m = 1; } else m++;
+    }
+    if (g > ec >> 1) return false;
+    const om = Array.from({ length: ec }, (_, i) => { let s = 0; for (let j = 0; j <= i; j++) s ^= mal(L[j] || 0, syn[i - j]); return s; });
+    let gefunden = 0;
+    for (let i = 0; i < n; i++) {
+      const pot = n - 1 - i, xi = EXP[(255 - pot) % 255];
+      if (wert(L, xi)) continue;
+      let abl = 0; for (let j = 1; j < L.length; j += 2) abl ^= mal(L[j], EXP[(LOG[xi] * (j - 1)) % 255]);
+      if (!abl) return false;
+      c[i] ^= mal(EXP[pot], mal(wert(om, xi), EXP[255 - LOG[abl]])); gefunden++;
+    }
+    return gefunden === g;
+  }
+  function entziffere(hol, v) {
+    const { BAU, MASKE, formatBits, formatPlaetze, geruest, weg } = K.qr, { n, fest } = geruest(v);
+    let maske = -1, best = 4;
+    for (const kopie of formatPlaetze(n)) {
+      const f = kopie.reduce((a, [r, c], i) => a | hol(r, c) << i, 0);
+      for (let k = 0; k < 8; k++) { let x = f ^ formatBits(k), d = 0; while (x) { d += x & 1; x >>= 1; } if (d < best) { best = d; maske = k; } }
+    }
+    if (maske < 0) return null;
+    const [ec, blk, je] = BAU[v], strom = new Array(blk * (je + ec)).fill(0); let i = 0;
+    for (const [r, c] of weg(n, fest)) { if (i >= strom.length * 8) break; strom[i >> 3] |= (hol(r, c) ^ MASKE[maske](r, c)) << (7 - i % 8); i++; }
+    const daten = [];
+    for (let k = 0; k < blk; k++) { const c = strom.filter((_, j) => j % blk === k); if (!korrigiere(c, ec)) return null; daten.push(...c.slice(0, je)); }
+    if (daten[0] >> 4 !== 4) return null;
+    const lang = (daten[0] & 15) << 4 | daten[1] >> 4; if (lang + 2 > daten.length) return null;
+    return new TextDecoder().decode(Uint8Array.from({ length: lang }, (_, j) => (daten[j + 1] & 15) << 4 | daten[j + 2] >> 4));
+  }
+  function lese({ data, width: b, height: h }) {
+    const sw = schwarzweiss(data, b, h);
+    for (const t of dreier(sucher(sw, b, h))) {
+      const m = (t.lo.m + t.ro.m + t.lu.m) / 3, d = (Math.hypot(t.ro.x - t.lo.x, t.ro.y - t.lo.y) + Math.hypot(t.lu.x - t.lo.x, t.lu.y - t.lo.y)) / 2;
+      const roh = (d / m + 7 - 17) / 4, vs = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort((p, q) => Math.abs(p - roh) - Math.abs(q - roh)).slice(0, 5);
+      for (const v of vs) {
+        const n = 17 + 4 * v, a = v > 1 ? ausrichtung(sw, b, h, t, n) : null, e = n - 3.5;
+        const eck = [t.ro.x + t.lu.x - t.lo.x, t.ro.y + t.lu.y - t.lo.y];
+        for (const [quelle, ziel] of [a && [[n - 6.5, n - 6.5], [a.x, a.y]], [[e, e], eck]].filter(Boolean)) {
+          const f = abbildung([[3.5, 3.5], [e, 3.5], [3.5, e], quelle], [[t.lo.x, t.lo.y], [t.ro.x, t.ro.y], [t.lu.x, t.lu.y], ziel]);
+          if (!f) continue;
+          const text = entziffere((r, c) => { const [x, y] = f(c + 0.5, r + 0.5); const X = Math.floor(x), Y = Math.floor(y); return X >= 0 && Y >= 0 && X < b && Y < h ? sw[Y * b + X] : 0; }, v);
+          if (text) return text;
+        }
+      }
+    }
+    return null;
+  }
+  K.melde('qrlesen', { lese, korrigiere });
+})(window.Konnektor);
+
+/* Oberfläche: Datum, Maskierung, Formulare, Dialoge, Meldungen, Dateiausgabe. */
+(function (K) {
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const text = (t) => esc(t).replace(/\n/g, '<br>');
+
+  /* --- Datum: immer Ortszeit, Format JJJJ-MM-TT --- */
+  const iso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const datum = (s) => { const [j, m, t] = s.split('-').map(Number); return new Date(j, m - 1, t, 12); };
+  const plus = (s, n) => { const d = datum(s); d.setDate(d.getDate() + n); return iso(d); };
+  const tage = (a, b) => Math.round((datum(b) - datum(a)) / 864e5);
+  function tag(s) {
+    if (!s) return '';
+    const n = tage(iso(), s);
+    if (n === 0) return 'heute'; if (n === 1) return 'morgen'; if (n === -1) return 'gestern';
+    return datum(s).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short', ...(s.slice(0, 4) !== iso().slice(0, 4) && { year: 'numeric' }) });
+  }
+
+  const PFADE = {
+    heute: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', planen: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', notizen: 'M5 4h14v11l-5 5H5zM14 20v-5h5M8 8h8M8 12h5',
+    wir: 'M9 7a5 5 0 100 10A5 5 0 009 7zM15 7a5 5 0 100 10 5 5 0 000-10z', geld: 'M4 7h16v12H4zM4 7l11-3v3M15 13h2', plus: 'M12 5v14M5 12h14',
+    haken: 'M5 12l5 5 9-10', zu: 'M6 6l12 12M18 6L6 18', links: 'M15 5l-7 7 7 7', rechts: 'M9 5l7 7-7 7', stern: 'M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z',
+    schloss: 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3', teilen: 'M12 15V4M8 8l4-4 4 4M5 13v7h14v-7',
+  };
+  const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${PFADE[n]}"/></svg>`;
+
+  /* --- Bereich: alles, nur ich oder eine verbundene Person --- */
+  let bereich = 'alle';
+  const kontaktZu = (raum) => K.speicher.kontakte().find((k) => k.raum === raum);
+  const nameVon = (id) => id === K.speicher.ich().id ? 'Du' : K.speicher.kontakte().find((k) => k.id === id)?.name || 'Unbekannt';
+  const imBereich = (e) => bereich === 'alle' || (bereich === 'ich' ? !e.raum : e.raum === bereich);
+  const liste = (typ) => K.speicher.alle(typ).filter(imBereich);
+  const standardRaum = () => kontaktZu(bereich) ? bereich : null;
+  const mit = (e) => e.raum ? `<span class="mit">${icon('wir')}${esc(kontaktZu(e.raum)?.name)}</span>` : '';
+  function bereichsleiste() {
+    const ks = K.speicher.kontakte(); if (!ks.length) return '';
+    return `<div class="chips" role="group" aria-label="Anzeigen">${[['alle', 'Alles'], ['ich', 'Nur ich'], ...ks.map((k) => [k.raum, k.name])]
+      .map(([w, n]) => `<button data-a="bereich" data-w="${w}" aria-pressed="${bereich === w}">${esc(n)}</button>`).join('')}</div>`;
+  }
+
+  /* --- Meldung --- */
+  let uhr;
+  function meldung(t, fehler, knopf, dann) {
+    const m = $('#meldung'); m.innerHTML = `<span>${esc(t)}</span>${knopf ? `<button type="button">${esc(knopf)}</button>` : ''}`;
+    m.className = 'da' + (fehler ? ' fehler' : '');
+    if (m.showPopover) { if (m.matches(':popover-open')) m.hidePopover(); m.showPopover(); }
+    const weg = () => { m.className = ''; if (m.hidePopover && m.matches(':popover-open')) m.hidePopover(); };
+    if (knopf) m.querySelector('button').onclick = () => { weg(); dann(); };
+    clearTimeout(uhr); uhr = setTimeout(weg, fehler || knopf ? 7000 : 3500);
+  }
+
+  /* --- Dialog --- */
+  function dialog(titel, inhalt, { beiZu } = {}) {
+    const d = document.createElement('dialog');
+    d.setAttribute('aria-label', titel);
+    d.innerHTML = `<header><h2>${esc(titel)}</h2><button type="button" class="rund" data-zu aria-label="Schließen">${icon('zu')}</button></header><div class="inhalt">${inhalt}</div>`;
+    document.body.append(d);
+    d.addEventListener('click', (e) => { if (e.target.closest('[data-zu]')) d.close(); });
+    d.addEventListener('close', () => { beiZu?.(); d.remove(); });
+    d.showModal();
+    return d;
+  }
+  function frage(titel, erklaerung, ja) {
+    return new Promise((r) => {
+      let antwort = false;
+      const d = dialog(titel, `<p>${text(erklaerung)}</p><div class="reihe"><button type="button" class="knopf still" data-zu>Abbrechen</button><button type="button" class="knopf" id="frage-ja">${esc(ja)}</button></div>`, { beiZu: () => r(antwort) });
+      d.querySelector('#frage-ja').onclick = () => { antwort = true; d.close(); };
+    });
+  }
+
+  /* --- Formular --- */
+  const EIGEN = '+eigen+';
+  function feld(f) {
+    const id = 'f-' + f.n, w = f.wert ?? '', p = f.pflicht ? ' required' : '', max = f.max || 200;
+    const lab = `<label for="${id}">${esc(f.l)}</label>`, hilfe = f.hilfe ? `<small>${esc(f.hilfe)}</small>` : '';
+    switch (f.typ) {
+      case 'lang': return `<div class="feld">${lab}<textarea id="${id}" name="${f.n}" rows="${f.zeilen || 4}" maxlength="10000"${p}>${esc(w)}</textarea>${hilfe}</div>`;
+      case 'haken': return `<label class="hakenfeld"><input type="checkbox" id="${id}" name="${f.n}"${w ? ' checked' : ''}><span>${esc(f.l)}</span></label>`;
+      case 'wahl': return `<fieldset class="feld"><legend>${esc(f.l)}</legend><div class="wahl">${f.optionen.map(([k, n]) =>
+        `<label><input type="radio" name="${f.n}" value="${esc(k)}"${String(w) === String(k) ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div>${hilfe}</fieldset>`;
+      case 'auswahl': {
+        const o = [...new Set([...f.optionen, ...(w ? [w] : [])])].filter((x) => x && x !== 'Sonstiges');
+        return `<div class="feld">${lab}<select id="${id}" name="${f.n}" data-auswahl>${f.leer ? `<option value="">${esc(f.leer)}</option>` : ''}${[...o, 'Sonstiges'].map((x) => `<option${x === w ? ' selected' : ''}>${esc(x)}</option>`).join('')}<option value="${EIGEN}">+ Selbst eintragen...</option></select><input name="${f.n}__eigen" aria-label="${esc(f.l)} selbst eintragen" placeholder="Eigener Eintrag" maxlength="60" hidden>${hilfe}</div>`;
+      }
+      case 'betrag': return `<div class="feld">${lab}<input id="${id}" name="${f.n}" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${w === '' ? '' : esc((w / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, useGrouping: false }))}"${p}>${hilfe}</div>`;
+      case 'zahl': return `<div class="feld">${lab}<input id="${id}" name="${f.n}" inputmode="decimal" autocomplete="off" value="${esc(String(w).replace('.', ','))}"${p}>${hilfe}</div>`;
+      default: return `<div class="feld">${lab}<input id="${id}" name="${f.n}" type="${f.typ || 'text'}" value="${esc(w)}" maxlength="${max}"${f.auto ? ` autocomplete="${f.auto}"` : ' autocomplete="off"'}${p}>${hilfe}</div>`;
+    }
+  }
+  function zahlAus(t, name) {
+    t = t.replace(/[\s€%]/g, ''); if (!t) return null;
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    if (!/^\d+(\.\d+)?$/.test(t) || +t > 1e9) throw new Error(`„${name}“ braucht eine Zahl, zum Beispiel 49,90.`);
+    return +t;
+  }
+  function werte(form, felder) {
+    const w = {};
+    for (const f of felder) {
+      const el = form.elements[f.n]; if (!el) continue;
+      if (f.typ === 'haken') w[f.n] = el.checked;
+      else if (f.typ === 'betrag') { const z = zahlAus(el.value, f.l); w[f.n] = z === null ? null : Math.round(z * 100); }
+      else if (f.typ === 'zahl') w[f.n] = zahlAus(el.value, f.l);
+      else if (f.typ === 'auswahl') w[f.n] = el.value === EIGEN ? form.elements[f.n + '__eigen'].value.trim() || 'Sonstiges' : el.value;
+      else w[f.n] = f.typ === 'password' ? el.value : (el.value || '').trim();
+      if (f.pflicht && (w[f.n] === '' || w[f.n] === null)) throw new Error(`Bitte fülle „${f.l}“ aus.`);
+    }
+    return w;
+  }
+  function formularHtml(felder, knopf, extra = '') {
+    return `<form novalidate>${felder.map(feld).join('')}${extra}<p class="formfehler" role="alert"></p><div class="reihe"><button class="knopf">${esc(knopf)}</button></div></form>`;
+  }
+  function verdrahte(form, felder, tue) {
+    form.addEventListener('change', (e) => {
+      if (!e.target.matches('[data-auswahl]')) return;
+      const x = form.elements[e.target.name + '__eigen']; x.hidden = e.target.value !== EIGEN; if (!x.hidden) x.focus();
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const k = form.querySelector('.knopf'), f = form.querySelector('.formfehler'); if (k.disabled) return;
+      k.disabled = true; f.textContent = '';
+      try { await tue(werte(form, felder), form); } catch (x) { f.textContent = x.message; f.scrollIntoView({ block: 'nearest' }); } finally { k.disabled = false; }
+    });
+  }
+  /* o: titel, felder, knopf, eintrag, sichtbar (Auswahl „Wer sieht das?“), speichern(werte, raum) */
+  function formular(o) {
+    const ks = K.speicher.kontakte(), e = o.eintrag, felder = [...o.felder]; let hinweis = '';
+    if (o.sichtbar && e?.raum) hinweis = `<p class="hinweis">${icon('wir')} Geteilt mit ${esc(kontaktZu(e.raum)?.name)}</p>`;
+    else if (o.sichtbar && ks.length) felder.push({ n: 'sicht', l: 'Wer sieht das?', typ: 'wahl', wert: standardRaum() || '', optionen: [['', 'Nur ich'], ...ks.map((k) => [k.raum, 'Mit ' + k.name])] });
+    const weg = e && !o.ohneLoeschen ? '<button type="button" class="knopf gefahr" id="form-weg">Löschen</button>' : '';
+    const d = dialog(o.titel, formularHtml(felder, o.knopf || 'Speichern', hinweis + (o.extra || '')));
+    d.querySelector('.reihe').insertAdjacentHTML('afterbegin', weg);
+    if (weg) d.querySelector('#form-weg').onclick = () => K.fuehreAus('loesche', { dataset: { id: e.id } }).then(() => d.close());
+    verdrahte(d.querySelector('form'), felder, async ({ sicht, ...w }, form) => { await o.speichern(w, e?.raum || sicht || null, form); d.close(); });
+    return d;
+  }
+
+  /* --- Ausgabe: Teilen-Menü des Geräts oder Download --- */
+  async function gibDatei(name, inhalt, typ = 'text/plain', teilen = true) {
+    const datei = new File([inhalt], name, { type: typ });
+    if (teilen && matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [datei] })) {
+      try { await navigator.share({ files: [datei] }); return true; } catch (f) { if (f.name === 'AbortError') return false; }
+    }
+    const a = document.createElement('a'), u = URL.createObjectURL(datei); a.href = u; a.download = name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    return true;
+  }
+  const leer = (t, a, knopf) => `<div class="leer"><p>${esc(t)}</p>${a ? `<button class="knopf" data-a="${a}">${esc(knopf)}</button>` : ''}</div>`;
+  const reiter = (gruppe, aktiv, l) => `<div class="reiter" role="group" aria-label="Ansicht">${l.map(([w, n]) => `<button data-a="reiter" data-g="${gruppe}" data-w="${w}" aria-pressed="${aktiv === w}">${esc(n)}</button>`).join('')}</div>`;
+
+  K.aktion('bereich', (el) => { bereich = el.dataset.w; K.sende('daten'); });
+  K.aktion('loesche', async (el) => {
+    const id = el.dataset.id; await K.speicher.loesche(id);
+    meldung('Gelöscht.', false, 'Rückgängig', () => K.speicher.sichere(K.speicher.hole(id).typ, { weg: false }, { id }).catch((f) => meldung(f.message, true)));
+  });
+  K.melde('ui', { $, esc, text, iso, datum, plus, tage, tag, icon, liste, imBereich, kontaktZu, nameVon, mit, bereichsleiste, standardRaum,
+    meldung, dialog, frage, formular, formularHtml, verdrahte, gibDatei, leer, reiter, setzeBereich: (w) => { bereich = w; } });
+})(window.Konnektor);
+
+/* Aufgaben, Kalender und Termine. */
+(function (K) {
+  const U = K.ui, S = K.speicher;
+  let ansicht = 'kalender', monat = U.iso().slice(0, 7) + '-01', gewaehlt = U.iso(), zeigeFertige = false;
+  const WDH = { '': 'Einmalig', woche: 'Jede Woche', monat: 'Jeden Monat', jahr: 'Jedes Jahr' };
+  const eigene = (typ, f) => [...new Set(S.alle(typ).map((e) => e.d[f]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+  const letzter = (j, m) => new Date(j, m, 0).getDate();
+
+  /* Monatsende und Schalttag rutschen auf den letzten Tag des Monats */
+  function istAm(t, s) {
+    const a = t.d.datum; if (!a || s < a) return false; if (s === a) return true;
+    const [j, m, tg] = s.split('-').map(Number), [, am, at] = a.split('-').map(Number), passt = tg === Math.min(at, letzter(j, m));
+    switch (t.d.wiederholung) { case 'woche': return U.tage(a, s) % 7 === 0; case 'monat': return passt; case 'jahr': return m === am && passt; default: return false; }
+  }
+  const termineAm = (s) => U.liste('termin').filter((t) => istAm(t, s)).sort((a, b) => (a.d.von || '').localeCompare(b.d.von || ''));
+  const aufgabenAm = (s) => U.liste('aufgabe').filter((a) => a.d.faellig === s && !a.d.fertig);
+  const ende = (d) => d.bis || (d.von >= '23:00' ? '23:59' : String(+d.von.slice(0, 2) + 1).padStart(2, '0') + d.von.slice(2));
+  const kollidiert = (a, b) => a !== b && a.d.von && b.d.von && a.d.von < ende(b.d) && b.d.von < ende(a.d);
+
+  const terminZeile = (t, alle = []) => `<li class="zeile"><span class="zeit">${t.d.von ? U.esc(t.d.von) : 'ganztägig'}${t.d.bis ? `<br>${U.esc(t.d.bis)}` : ''}</span>
+    <button class="mitte" data-a="termin" data-id="${t.id}"><b>${U.esc(t.d.titel)}</b><span class="neben">${[t.d.art, t.d.ort].filter(Boolean).map(U.esc).join(', ')} ${U.mit(t)}</span>${alle.some((x) => kollidiert(t, x)) ? '<span class="warn">Überschneidet sich mit einem anderen Termin</span>' : ''}</button>
+    <button class="rund" data-a="ics" data-id="${t.id}" aria-label="${U.esc(t.d.titel)} in den Handykalender übernehmen">${U.icon('teilen')}</button></li>`;
+  function aufgabeZeile(a) {
+    const spaet = a.d.faellig && !a.d.fertig && a.d.faellig < U.iso();
+    return `<li class="zeile${a.d.fertig ? ' fertig' : ''}"><button class="check" role="checkbox" aria-checked="${!!a.d.fertig}" data-a="abhaken" data-id="${a.id}" aria-label="${U.esc(a.d.titel)} erledigt">${a.d.fertig ? U.icon('haken') : ''}</button>
+      <button class="mitte" data-a="aufgabe" data-id="${a.id}"><b>${a.d.wichtig ? '<span class="wichtig">Wichtig</span> ' : ''}${U.esc(a.d.titel)}</b><span class="neben">${a.d.faellig ? `<span class="${spaet ? 'warn' : ''}">${spaet ? 'überfällig seit ' : ''}${U.tag(a.d.faellig)}</span> ` : ''}${U.esc(a.d.kategorie)} ${U.mit(a)}</span></button></li>`;
+  }
+  const sortiert = (l) => l.sort((a, b) => !!a.d.fertig - !!b.d.fertig || !!b.d.wichtig - !!a.d.wichtig || (a.d.faellig || '9').localeCompare(b.d.faellig || '9'));
+
+  function kalender() {
+    const m = U.datum(monat), start = U.plus(monat, -((m.getDay() + 6) % 7)), n = letzter(m.getFullYear(), m.getMonth() + 1) + (m.getDay() + 6) % 7;
+    const zellen = Array.from({ length: Math.ceil(n / 7) * 7 }, (_, i) => {
+      const s = U.plus(start, i), t = termineAm(s), a = aufgabenAm(s), fremd = s.slice(0, 7) !== monat.slice(0, 7);
+      return `<button data-a="tag" data-w="${s}" class="${fremd ? 'fremd' : ''}${s === U.iso() ? ' heute' : ''}" aria-pressed="${s === gewaehlt}" aria-label="${U.datum(s).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}, ${t.length} Termine, ${a.length} Aufgaben">${+s.slice(8)}<span class="punkte">${t.slice(0, 3).map((x) => `<i class="${x.raum ? 'g' : ''}"></i>`).join('')}${a.length ? '<i class="a"></i>' : ''}</span></button>`;
+    }).join('');
+    const t = termineAm(gewaehlt), a = aufgabenAm(gewaehlt);
+    return `<div class="zwei"><section><div class="kopf"><button class="rund" data-a="monat" data-w="-1" aria-label="Voriger Monat">${U.icon('links')}</button><h2>${m.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}</h2><button class="rund" data-a="monat" data-w="1" aria-label="Nächster Monat">${U.icon('rechts')}</button></div>
+      <div class="kal"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>${zellen}</div></section>
+      <section><div class="kopf"><h2>${U.datum(gewaehlt).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</h2></div>
+      ${t.length || a.length ? `<ul class="liste">${t.map((x) => terminZeile(x, t)).join('')}${a.map(aufgabeZeile).join('')}</ul>` : '<p class="ruhig">Nichts eingetragen.</p>'}
+      <div class="reihe"><button class="knopf" data-a="termin">${U.icon('plus')}Termin</button><button class="knopf still" data-a="aufgabe" data-tag="${gewaehlt}">${U.icon('plus')}Aufgabe</button></div></section></div>`;
+  }
+  function aufgaben() {
+    const alle = U.liste('aufgabe'), projekte = new Map();
+    if (!alle.length) return U.leer('Noch keine Aufgaben. Was steht als Nächstes an?', 'aufgabe', 'Aufgabe anlegen');
+    for (const a of alle) { const p = a.d.projekt || ''; projekte.set(p, [...(projekte.get(p) || []), a]); }
+    return `<div class="reihe"><button class="knopf" data-a="aufgabe">${U.icon('plus')}Aufgabe</button><button class="knopf still" data-a="fertige" aria-pressed="${zeigeFertige}">${zeigeFertige ? 'Erledigte ausblenden' : 'Erledigte zeigen'}</button></div>
+      <div class="spalten">${[...projekte].sort((a, b) => (a[0] === '') - (b[0] === '') || a[0].localeCompare(b[0], 'de')).map(([p, l]) => {
+        const f = l.filter((a) => a.d.fertig).length, sicht = sortiert(l.filter((a) => zeigeFertige || !a.d.fertig));
+        return `<section><div class="kopf"><h2>${U.esc(p || 'Ohne Projekt')}</h2><span class="neben">${f} von ${l.length} erledigt</span></div><div class="balken"><i style="width:${Math.round(f / l.length * 100)}%"></i></div>
+          ${sicht.length ? `<ul class="liste">${sicht.map(aufgabeZeile).join('')}</ul>` : '<p class="ruhig">Alles erledigt.</p>'}</section>`; }).join('')}</div>`;
+  }
+  K.seite('planen', () => U.reiter('planen', ansicht, [['kalender', 'Kalender'], ['aufgaben', 'Aufgaben']]) + (ansicht === 'kalender' ? kalender() : aufgaben()));
+
+  function aufgabeForm(e, vor = {}) {
+    const d = e?.d || vor;
+    U.formular({ titel: e ? 'Aufgabe bearbeiten' : 'Neue Aufgabe', eintrag: e, sichtbar: true, felder: [
+      { n: 'titel', l: 'Was ist zu tun?', wert: d.titel, pflicht: true }, { n: 'faellig', l: 'Fällig am', typ: 'date', wert: d.faellig },
+      { n: 'projekt', l: 'Projekt', typ: 'auswahl', leer: 'Ohne Projekt', wert: d.projekt, optionen: eigene('aufgabe', 'projekt') },
+      { n: 'kategorie', l: 'Kategorie', typ: 'auswahl', leer: 'Keine', wert: d.kategorie, optionen: ['Haushalt', 'Arbeit', 'Einkauf', 'Gesundheit', 'Behörden', ...eigene('aufgabe', 'kategorie')] },
+      { n: 'wichtig', l: 'Wichtig', typ: 'haken', wert: d.wichtig }, { n: 'notiz', l: 'Notiz', typ: 'lang', zeilen: 3, wert: d.notiz }],
+      speichern: (w, raum) => S.sichere('aufgabe', e ? w : { fertig: false, ...w }, { id: e?.id, raum }) });
+  }
+  function terminForm(e, vor = {}) {
+    const d = e?.d || { datum: gewaehlt, wiederholung: '', ...vor };
+    U.formular({ titel: e ? 'Termin bearbeiten' : 'Neuer Termin', eintrag: e, sichtbar: true, felder: [
+      { n: 'titel', l: 'Titel', wert: d.titel, pflicht: true }, { n: 'datum', l: 'Datum', typ: 'date', wert: d.datum, pflicht: true },
+      { n: 'von', l: 'Beginn', typ: 'time', wert: d.von, hilfe: 'Leer lassen für ganztägig' }, { n: 'bis', l: 'Ende', typ: 'time', wert: d.bis },
+      { n: 'ort', l: 'Ort', wert: d.ort }, { n: 'art', l: 'Art', typ: 'auswahl', leer: 'Keine', wert: d.art, optionen: ['Treffen', 'Arbeit', 'Arzt', 'Geburtstag', 'Reise', ...eigene('termin', 'art')] },
+      { n: 'wiederholung', l: 'Wiederholung', typ: 'wahl', wert: d.wiederholung || '', optionen: Object.entries(WDH) }, { n: 'notiz', l: 'Notiz', typ: 'lang', zeilen: 3, wert: d.notiz }],
+      speichern: async (w, raum) => {
+        if (w.bis && !w.von) throw new Error('Trage auch einen Beginn ein.');
+        if (w.bis && w.bis <= w.von) throw new Error('Das Ende muss nach dem Beginn liegen.');
+        gewaehlt = w.datum; monat = w.datum.slice(0, 7) + '-01';
+        await S.sichere('termin', w, { id: e?.id, raum: raum || vor.raum || null });
+      } });
+  }
+  function ics(t) {
+    const d = t.d, s = (x) => String(x || '').replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n'), dt = d.datum.replace(/-/g, ''), zeit = (x) => `${dt}T${x.replace(':', '')}00`, tg = +dt.slice(6);
+    const ueber = tg > 28 ? `;BYMONTHDAY=${[28, 29, 30, 31].filter((x) => x <= tg).join(',')};BYSETPOS=-1` : '';
+    const regel = { woche: 'FREQ=WEEKLY', monat: 'FREQ=MONTHLY' + ueber, jahr: 'FREQ=YEARLY' + (ueber && `;BYMONTH=${+dt.slice(4, 6)}` + ueber) }[d.wiederholung];
+    const falte = (z) => z.match(/.{1,60}/gsu).join('\r\n ');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Miteinander//DE', 'BEGIN:VEVENT', `UID:${t.id}@miteinander`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
+      ...(d.von ? [`DTSTART:${zeit(d.von)}`, `DTEND:${zeit(ende(d))}`] : [`DTSTART;VALUE=DATE:${dt}`, `DTEND;VALUE=DATE:${U.plus(d.datum, 1).replace(/-/g, '')}`]),
+      `SUMMARY:${s(d.titel)}`, d.ort && `LOCATION:${s(d.ort)}`, d.notiz && `DESCRIPTION:${s(d.notiz)}`, regel && `RRULE:${regel}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${s(d.titel)}`, 'TRIGGER:-PT30M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(falte).join('\r\n') + '\r\n';
+  }
+  K.aktion('tag', (el) => { gewaehlt = el.dataset.w; if (gewaehlt.slice(0, 7) !== monat.slice(0, 7)) monat = gewaehlt.slice(0, 7) + '-01'; K.sende('daten'); });
+  K.aktion('monat', (el) => { const d = U.datum(monat); d.setMonth(d.getMonth() + +el.dataset.w); monat = U.iso(d); K.sende('daten'); });
+  K.aktion('fertige', () => { zeigeFertige = !zeigeFertige; K.sende('daten'); });
+  K.aktion('aufgabe', (el) => aufgabeForm(el.dataset.id && S.hole(el.dataset.id), { faellig: el.dataset.tag || '' }));
+  K.aktion('termin', (el) => terminForm(el.dataset.id && S.hole(el.dataset.id)));
+  K.aktion('abhaken', (el) => S.sichere('aufgabe', { fertig: !S.hole(el.dataset.id).d.fertig }, { id: el.dataset.id }));
+  K.aktion('ics', (el) => U.gibDatei('termin.ics', ics(S.hole(el.dataset.id)), 'text/calendar'));
+  K.melde('planen', { termineAm, aufgabeZeile, terminZeile, aufgabeForm, terminForm, istAm, ics, sortiert, eigene, setzeAnsicht: (w) => { ansicht = w; } });
+})(window.Konnektor);
+
+/* Brainstorming, Notizen und Tagebuch. */
+(function (K) {
+  const U = K.ui, S = K.speicher;
+  let ansicht = 'ideen', suche = '';
+  const IMPULSE = ['Was hat dir heute Kraft gegeben?', 'Wofür bist du heute dankbar?', 'Was hättest du gern anders gemacht?', 'Wer hat dir heute gutgetan?', 'Was beschäftigt dich noch?', 'Worauf freust du dich?', 'Was hast du heute über dich gelernt?'];
+  const STIMMUNG = [[1, 'Schwer'], [2, 'Trüb'], [3, 'Okay'], [4, 'Gut'], [5, 'Leicht']];
+  const stimmen = (e) => Object.keys(e.d).filter((f) => f.startsWith('stimme_') && e.d[f]).length;
+
+  function ideen() {
+    const themen = new Map();
+    for (const i of U.liste('idee')) themen.set(i.d.thema || 'Sonstiges', [...(themen.get(i.d.thema || 'Sonstiges') || []), i]);
+    const kopf = `<form id="idee-schnell" class="schnell"><label for="idee-text">Neue Idee</label><div><input id="idee-text" maxlength="500" autocomplete="off" placeholder="Gedanke festhalten"><button class="knopf">Festhalten</button></div></form>`;
+    if (!themen.size) return kopf + U.leer('Sammelt erst alles, ohne zu bewerten. Sortiert wird später.');
+    return kopf + `<div class="spalten">${[...themen].map(([t, l]) => `<section><div class="kopf"><h2>${U.esc(t)}</h2><button class="rund" data-a="idee" data-thema="${U.esc(t)}" aria-label="Idee zu ${U.esc(t)}">${U.icon('plus')}</button></div><ul class="liste">${l.sort((a, b) => stimmen(b) - stimmen(a)).map((i) => {
+      const n = stimmen(i), meine = !!i.d['stimme_' + S.ich().id];
+      return `<li class="zeile"><button class="mitte" data-a="idee" data-id="${i.id}"><b>${U.text(i.d.text)}</b><span class="neben">${i.raum ? 'von ' + U.esc(U.nameVon(i.von)) : ''} ${U.mit(i)}</span></button>
+        <button class="stimme" data-a="stimme" data-id="${i.id}" aria-pressed="${meine}" aria-label="Idee markieren, ${n} Markierungen">${U.icon('stern')}${n || ''}</button></li>`; }).join('')}</ul></section>`).join('')}</div>`;
+  }
+  function notizListe() {
+    const q = suche.toLocaleLowerCase('de');
+    const l = U.liste('notiz').filter((n) => !q || `${n.d.titel} ${n.d.text} ${n.d.kategorie}`.toLocaleLowerCase('de').includes(q)).sort((a, b) => Math.max(...Object.values(b.t)) - Math.max(...Object.values(a.t)));
+    return l.length ? `<ul class="karten">${l.map((n) => `<li><button data-a="notiz" data-id="${n.id}"><b>${U.esc(n.d.titel)}</b><span class="auszug">${U.text((n.d.text || '').slice(0, 220))}</span><span class="neben">${U.esc(n.d.kategorie)} ${U.mit(n)}</span></button></li>`).join('')}</ul>` : `<p class="ruhig">${q ? 'Keine Notiz passt zur Suche.' : 'Noch keine Notizen.'}</p>`;
+  }
+  const notizen = () => `<div class="reihe"><button class="knopf" data-a="notiz">${U.icon('plus')}Notiz</button><input id="notiz-suche" type="search" aria-label="Notizen durchsuchen" placeholder="Suchen" value="${U.esc(suche)}"></div><div id="notiz-liste">${notizListe()}</div>`;
+  function tagebuch() {
+    const l = S.alle('tagebuch').sort((a, b) => (b.d.datum || '').localeCompare(a.d.datum || ''));
+    return `<p class="hinweis">${U.icon('schloss')} Dein Tagebuch bleibt immer bei dir und wird nie geteilt.</p>
+      <div class="impuls"><p>${IMPULSE[Math.floor(U.datum(U.iso()).getTime() / 864e5) % 7]}</p><button class="knopf" data-a="tagebuch">Eintrag schreiben</button></div>
+      <ul class="liste">${l.map((e) => `<li class="zeile"><span class="zeit">${U.tag(e.d.datum)}</span><button class="mitte" data-a="tagebuch" data-id="${e.id}"><b>${U.esc(STIMMUNG[e.d.stimmung - 1]?.[1])}</b><span class="auszug">${U.text((e.d.text || '').slice(0, 300))}</span></button></li>`).join('')}</ul>`;
+  }
+  K.seite('notizen', () => U.reiter('notizen', ansicht, [['ideen', 'Brainstorming'], ['notizen', 'Notizen'], ['tagebuch', 'Tagebuch']]) + { ideen, notizen, tagebuch }[ansicht]());
+
+  K.aktion('idee', (el) => {
+    const e = el.dataset.id && S.hole(el.dataset.id);
+    const d = U.formular({ titel: e ? 'Idee bearbeiten' : 'Neue Idee', eintrag: e, sichtbar: true, felder: [
+      { n: 'text', l: 'Idee', typ: 'lang', zeilen: 3, wert: e?.d.text, pflicht: true },
+      { n: 'thema', l: 'Thema', typ: 'auswahl', wert: e?.d.thema || el.dataset.thema || 'Sonstiges', optionen: ['Zuhause', 'Reisen', 'Geschenke', 'Gemeinsame Zeit', ...K.planen.eigene('idee', 'thema')] }],
+      extra: e ? '<button type="button" class="knopf still" id="zu-aufgabe">Als Aufgabe übernehmen</button>' : '',
+      speichern: (w, raum) => S.sichere('idee', w, { id: e?.id, raum }) });
+    if (e) d.querySelector('#zu-aufgabe').onclick = async () => {
+      d.close();
+      try { await S.sichere('aufgabe', { titel: e.d.text.slice(0, 200), projekt: e.d.thema || '', fertig: false }, { raum: e.raum }); U.meldung('Als Aufgabe angelegt.'); } catch (f) { U.meldung(f.message, true); }
+    };
+  });
+  K.aktion('stimme', (el) => { const f = 'stimme_' + S.ich().id; return S.sichere('idee', { [f]: !S.hole(el.dataset.id).d[f] }, { id: el.dataset.id }); });
+  K.aktion('notiz', (el) => {
+    const e = el.dataset.id && S.hole(el.dataset.id);
+    U.formular({ titel: e ? 'Notiz bearbeiten' : 'Neue Notiz', eintrag: e, sichtbar: true, felder: [
+      { n: 'titel', l: 'Titel', wert: e?.d.titel, pflicht: true }, { n: 'text', l: 'Text', typ: 'lang', zeilen: 9, wert: e?.d.text },
+      { n: 'kategorie', l: 'Kategorie', typ: 'auswahl', leer: 'Keine', wert: e?.d.kategorie, optionen: ['Privat', 'Arbeit', 'Haushalt', 'Rezepte', ...K.planen.eigene('notiz', 'kategorie')] }],
+      speichern: (w, raum) => S.sichere('notiz', w, { id: e?.id, raum }) });
+  });
+  K.aktion('tagebuch', (el) => {
+    const e = el.dataset.id && S.hole(el.dataset.id);
+    U.formular({ titel: e ? 'Tagebucheintrag' : 'Neuer Tagebucheintrag', eintrag: e, felder: [
+      { n: 'datum', l: 'Tag', typ: 'date', wert: e?.d.datum || U.iso(), pflicht: true }, { n: 'stimmung', l: 'Wie war der Tag?', typ: 'wahl', wert: e?.d.stimmung || 3, optionen: STIMMUNG },
+      { n: 'text', l: 'Gedanken', typ: 'lang', zeilen: 9, wert: e?.d.text }],
+      speichern: (w) => S.sichere('tagebuch', { ...w, stimmung: +w.stimmung }, { id: e?.id }) });
+  });
+  document.addEventListener('submit', (ev) => {
+    if (ev.target.id !== 'idee-schnell') return;
+    ev.preventDefault(); const t = U.$('#idee-text').value.trim(); if (!t) return;
+    S.sichere('idee', { text: t, thema: 'Sonstiges' }, { raum: U.standardRaum() }).then(() => U.$('#idee-text')?.focus(), (f) => U.meldung(f.message, true));
+  });
+  document.addEventListener('input', (ev) => { if (ev.target.id === 'notiz-suche') { suche = ev.target.value; U.$('#notiz-liste').innerHTML = notizListe(); } });
+  K.melde('notizen', { setzeAnsicht: (w) => { ansicht = w; } });
+})(window.Konnektor);
+
+/* Beziehung: Zuhörrunde, Check-in, Wünsche mit gemeinsamer Aktivität, Dranbleiben. */
+(function (K) {
+  const U = K.ui, S = K.speicher;
+  let aktiv = null, frageNr = 0;
+  const ARTEN = ['Freundschaft', 'Partnerschaft', 'Familie'], TAKT = [[0, 'Aus'], [7, 'Wöchentlich'], [14, 'Alle 2 Wochen'], [30, 'Monatlich']];
+  const FRAGEN = {
+    Partnerschaft: ['Wann hast du dich zuletzt von mir richtig gehört gefühlt?', 'Was habe ich diese Woche getan, das dir gutgetan hat?', 'Wovon wünschst du dir mehr zwischen uns?', 'Was trägst du gerade allein, das wir teilen könnten?', 'Welche Kleinigkeit im Alltag würde dir helfen?', 'Woran erkennst du, dass ich dich liebe?', 'Was sollten wir wieder öfter zusammen machen?', 'Welches Thema schieben wir vor uns her?'],
+    sonst: ['Was beschäftigt dich gerade am meisten?', 'Was schätzt du an unserer Verbindung?', 'Wobei könntest du gerade Unterstützung brauchen?', 'Welche gemeinsame Erinnerung bringt dich zum Lachen?', 'Was wollten wir schon lange zusammen machen?', 'Wie meldest du dich am liebsten, wenn es dir nicht gut geht?', 'Was hat sich in deinem Leben verändert, das ich noch nicht weiß?', 'Wie oft möchtest du dich am liebsten sehen?'],
+  };
+  const STATUS = { offen: 'Vorgeschlagen', angenommen: 'Angenommen', abgelehnt: 'Passt gerade nicht', erledigt: 'Umgesetzt', gewuerdigt: 'Gewürdigt' };
+  const raumVon = (k) => S.hole('raum_' + k.raum)?.d || {};
+  const kontakt = () => { const ks = S.kontakte(); return ks.find((k) => k.raum === aktiv) || ks[0]; };
+  function dran(k) {
+    const r = raumVon(k); if (!r.takt) return null;
+    const seit = U.tage(r.zuletzt || U.iso(new Date(k.seit)), U.iso()); return { seit, faellig: seit >= r.takt };
+  }
+  const setzeRaum = (k, d) => S.sichere('raum', d, { id: 'raum_' + k.raum, raum: k.raum });
+  const fragen = (k) => FRAGEN[raumVon(k).art === 'Partnerschaft' ? 'Partnerschaft' : 'sonst'];
+
+  function wunschKarte(w) {
+    const d = w.d, st = Object.hasOwn(STATUS, d.status) ? d.status : 'offen', fuerMich = d.fuer === S.ich().id;
+    const b = (s, n, still) => `<button class="knopf${still ? ' still' : ''}" data-a="wunschstatus" data-id="${w.id}" data-w="${s}">${n}</button>`;
+    const tun = fuerMich ? { offen: b('angenommen', 'Mache ich gern') + b('abgelehnt', 'Passt gerade nicht', 1), angenommen: b('erledigt', 'Ist umgesetzt'), abgelehnt: b('angenommen', 'Doch annehmen', 1) }[st]
+      : { erledigt: b('gewuerdigt', 'Danke sagen') }[st];
+    const lohn = d.belohnung ? `<p class="lohn${st === 'gewuerdigt' ? ' frei' : ''}">${st === 'gewuerdigt' ? 'Freigeschaltet: ' : 'Danach gemeinsam: '}<b>${U.esc(d.belohnung)}</b></p>` : '';
+    return `<li class="wunsch"><span class="neben">${fuerMich ? `${U.esc(U.nameVon(w.von))} wünscht sich von dir` : `Du wünschst dir von ${U.esc(U.nameVon(d.fuer))}`}</span><h3>${U.esc(d.titel)}</h3>${d.text ? `<p>${U.text(d.text)}</p>` : ''}${lohn}
+      <p class="status s-${st}">${STATUS[st]}</p>${d.antwort ? `<p class="antwort">„${U.text(d.antwort)}“</p>` : ''}<div class="reihe">${tun || ''}${st === 'gewuerdigt' && d.belohnung ? `<button class="knopf" data-a="lohntermin" data-id="${w.id}">Termin dafür finden</button>` : ''}${!fuerMich && st === 'offen' ? `<button class="knopf still" data-a="wunsch" data-id="${w.id}">Bearbeiten</button>` : ''}${st === 'gewuerdigt' || (!fuerMich && st === 'abgelehnt') ? `<button class="knopf still" data-a="loesche" data-id="${w.id}">Entfernen</button>` : ''}</div></li>`;
+  }
+  K.seite('wir', () => {
+    const ks = S.kontakte(), k = kontakt();
+    if (!k) return `<div class="leer"><h2>Verbinde dich mit einem Menschen</h2><p>Hier pflegt ihr eure Freundschaft oder Partnerschaft: einander zuhören, Wünsche äußern, Zeit füreinander finden. Dafür scannt ihr gegenseitig euren QR-Code.</p><button class="knopf" data-a="kontakte">Jetzt verbinden</button></div>`;
+    const r = raumVon(k), dr = dran(k), fr = fragen(k), im = (typ) => S.alle(typ).filter((e) => e.raum === k.raum), ordnung = ['erledigt', 'offen', 'angenommen', 'abgelehnt', 'gewuerdigt'];
+    const w = im('wunsch').sort((a, b) => ordnung.indexOf(a.d.status) - ordnung.indexOf(b.d.status)), c = im('checkin').sort((a, b) => (b.d.datum || '').localeCompare(a.d.datum || '')).slice(0, 6);
+    return `${ks.length > 1 ? `<div class="chips" role="group" aria-label="Person">${ks.map((x) => `<button data-a="person" data-w="${x.raum}" aria-pressed="${x === k}">${U.esc(x.name)}</button>`).join('')}</div>` : ''}
+      <div class="kopf"><h2>Du und ${U.esc(k.name)}</h2><button class="knopf still" data-a="raum">${U.esc(r.art || 'Art festlegen')}</button></div>
+      <div class="zuhoeren"><p class="neben">Frage zum Zuhören</p><p class="grossfrage">${fr[frageNr % fr.length]}</p><div class="reihe"><button class="knopf hell" data-a="runde">Zuhörrunde starten</button><button class="knopf rand" data-a="andere">Andere Frage</button></div></div>
+      ${dr ? `<div class="dran${dr.faellig ? ' faellig' : ''}"><p>${dr.seit === 0 ? 'Heute hattet ihr Kontakt.' : `Letzter Kontakt vor ${dr.seit} ${dr.seit === 1 ? 'Tag' : 'Tagen'}.`}${dr.faellig ? ' Zeit, dich zu melden?' : ''}</p><button class="knopf still" data-a="gemeldet">Heute gesprochen</button></div>` : ''}
+      <div class="zwei"><section><div class="kopf"><h2>Wünsche</h2><button class="knopf" data-a="wunsch">${U.icon('plus')}Wunsch</button></div>${w.length ? `<ul class="wuensche">${w.map(wunschKarte).join('')}</ul>` : `<p class="ruhig">Was würde dir guttun? Ein Wunsch ist eine Einladung, ${U.esc(k.name)} darf auch Nein sagen.</p>`}</section>
+      <section><div class="kopf"><h2>Check-ins</h2><button class="knopf still" data-a="checkin">${U.icon('plus')}Check-in</button></div>${c.length ? `<ul class="liste">${c.map((x) => `<li class="zeile"><span class="zeit">${U.tag(x.d.datum)}</span><${x.von === S.ich().id ? `button data-a="checkin" data-id="${x.id}"` : 'div'} class="mitte"><b>${U.esc(U.nameVon(x.von))}</b><span class="naehe" role="img" aria-label="Nähe ${+x.d.naehe} von 5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= x.d.naehe ? 'an' : ''}"></i>`).join('')}</span>${x.d.gut ? `<span>Gutgetan: ${U.text(x.d.gut)}</span>` : ''}${x.d.wunsch ? `<span>Wunsch: ${U.text(x.d.wunsch)}</span>` : ''}</${x.von === S.ich().id ? 'button' : 'div'}></li>`).join('')}</ul>` : '<p class="ruhig">Haltet kurz fest, wie nah ihr euch gerade fühlt.</p>'}</section></div>
+      ${k.offen ? `<p class="hinweis">Damit ${U.esc(k.name)} deine Änderungen sieht, sende ein Paket. <button class="link" data-a="sende" data-id="${k.id}">Paket senden</button></p>` : ''}`;
+  });
+
+  function runde() {
+    const k = kontakt(), frage = fragen(k)[frageNr % fragen(k).length];
+    const teile = [['Du erzählst', `${k.name} hört zu und unterbricht nicht.`, 180], [`${k.name} fasst zusammen`, 'Was ist angekommen? Erst wiedergeben, dann ergänzen.', 60], [`${k.name} erzählt`, 'Du hörst zu und unterbrichst nicht.', 180], ['Du fasst zusammen', 'Was ist angekommen? Erst wiedergeben, dann ergänzen.', 60]];
+    let i = 0, ende = 0, takt = null, rest = teile[0][2];
+    const d = U.dialog('Zuhörrunde', '<div class="runde"></div>', { beiZu: () => clearInterval(takt) }), ziel = d.querySelector('.runde');
+    const zeit = () => `${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, '0')}`;
+    const stopp = () => { clearInterval(takt); takt = null; };
+    function zeichne() {
+      if (i >= teile.length) {
+        ziel.innerHTML = '<p class="grossfrage">Danke, dass ihr euch zugehört habt.</p><button class="knopf" id="r-fertig">Als Kontakt vermerken</button>';
+        ziel.querySelector('button').onclick = () => { d.close(); K.fuehreAus('gemeldet'); }; return;
+      }
+      const [t, s] = teile[i];
+      ziel.innerHTML = `<p class="neben">${U.esc(frage)}</p><p class="grossfrage">${U.esc(t)}</p><p>${U.esc(s)}</p><p class="uhr" role="timer">${zeit()}</p><div class="reihe"><button class="knopf" id="r-los">${takt ? 'Pause' : 'Start'}</button><button class="knopf still" id="r-weiter">Weiter</button></div>`;
+      ziel.querySelector('#r-los').onclick = () => {
+        if (takt) stopp(); else { ende = Date.now() + rest * 1000; takt = setInterval(() => { rest = Math.max(0, Math.ceil((ende - Date.now()) / 1000)); ziel.querySelector('.uhr').textContent = zeit(); if (!rest) { stopp(); navigator.vibrate?.(300); weiter(); } }, 250); }
+        zeichne();
+      };
+      ziel.querySelector('#r-weiter').onclick = () => { stopp(); weiter(); };
+    }
+    function weiter() { i++; rest = teile[i]?.[2] || 0; zeichne(); }
+    zeichne();
+  }
+  function wunschForm(e) {
+    const k = kontakt();
+    U.formular({ titel: e ? 'Wunsch bearbeiten' : `Wunsch an ${k.name}`, eintrag: e, knopf: e ? 'Speichern' : 'Wunsch festhalten', felder: [
+      { n: 'titel', l: 'Was wünschst du dir?', wert: e?.d.titel, pflicht: true, hilfe: 'Zum Beispiel: Ein Abend ohne Handy' }, { n: 'text', l: 'Warum ist dir das wichtig?', typ: 'lang', zeilen: 3, wert: e?.d.text },
+      { n: 'belohnung', l: 'Danach machen wir gemeinsam', typ: 'auswahl', leer: 'Nichts festlegen', wert: e?.d.belohnung, optionen: ['Spaziergang', 'Zusammen kochen', 'Filmabend', 'Frühstück auswärts', 'Spieleabend', 'Ausflug', ...K.planen.eigene('wunsch', 'belohnung')] }],
+      speichern: (w) => S.sichere('wunsch', e ? w : { ...w, fuer: k.id, status: 'offen' }, { id: e?.id, raum: k.raum }) });
+  }
+  K.aktion('person', (el) => { aktiv = el.dataset.w; frageNr = 0; K.sende('daten'); });
+  K.aktion('andere', () => { frageNr++; K.sende('daten'); });
+  K.aktion('runde', runde);
+  K.aktion('gemeldet', () => setzeRaum(kontakt(), { zuletzt: U.iso() }));
+  K.aktion('wunsch', (el) => wunschForm(el.dataset.id && S.hole(el.dataset.id)));
+  K.aktion('raum', () => {
+    const k = kontakt(), r = raumVon(k);
+    U.formular({ titel: `Du und ${k.name}`, felder: [{ n: 'art', l: 'Was verbindet euch?', typ: 'auswahl', wert: r.art || 'Freundschaft', optionen: ARTEN },
+      { n: 'takt', l: 'Ans Melden erinnern', typ: 'wahl', wert: r.takt || 0, optionen: TAKT, hilfe: 'Der Hinweis erscheint auf der Startseite der App.' }], speichern: (w) => setzeRaum(k, { art: w.art, takt: +w.takt }) });
+  });
+  K.aktion('checkin', (el) => {
+    const k = kontakt(), e = el.dataset.id && S.hole(el.dataset.id);
+    U.formular({ titel: 'Check-in', eintrag: e, felder: [{ n: 'naehe', l: `Wie nah fühlst du dich ${k.name} gerade?`, typ: 'wahl', wert: e?.d.naehe || 3, optionen: [[1, '1 fern'], [2, '2'], [3, '3'], [4, '4'], [5, '5 sehr nah']] },
+      { n: 'gut', l: 'Was hat dir gutgetan?', typ: 'lang', zeilen: 2, wert: e?.d.gut }, { n: 'wunsch', l: 'Was wünschst du dir?', typ: 'lang', zeilen: 2, wert: e?.d.wunsch }],
+      extra: `<p class="hinweis">${U.esc(k.name)} sieht diesen Check-in mit dem nächsten Paket.</p>`,
+      speichern: (w) => S.sichere('checkin', { ...w, naehe: +w.naehe, ...(!e && { datum: U.iso() }) }, { id: e?.id, raum: k.raum }) });
+  });
+  K.aktion('wunschstatus', (el) => {
+    const { id, w } = el.dataset;
+    if (w !== 'abgelehnt' && w !== 'gewuerdigt') return S.sichere('wunsch', { status: w }, { id });
+    U.formular({ titel: w === 'abgelehnt' ? 'Passt gerade nicht' : 'Danke sagen', ohneLoeschen: true, knopf: w === 'abgelehnt' ? 'Absagen' : 'Danke sagen',
+      felder: [{ n: 'antwort', l: w === 'abgelehnt' ? 'Möchtest du etwas dazu sagen?' : 'Was hat es dir bedeutet?', typ: 'lang', zeilen: 3, hilfe: 'Freiwillig' }], speichern: (x) => S.sichere('wunsch', { ...x, status: w }, { id }) });
+  });
+  K.aktion('lohntermin', (el) => { const w = S.hole(el.dataset.id); K.planen.terminForm(null, { titel: w.d.belohnung, art: 'Treffen', datum: U.iso(), raum: w.raum }); });
+  K.melde('wir', { dran, wunschKarte });
+})(window.Konnektor);
+
+/* Finanzen: alle Beträge in Cent, Vergleich auf Monatsbasis. */
+(function (K) {
+  const U = K.ui, S = K.speicher;
+  const GRUPPEN = {
+    einnahme: { n: 'Einkünfte', eins: 'Einkunft', kat: ['Gehalt', 'Nebenjob', 'Selbstständigkeit', 'Kindergeld', 'Rente', 'Mieteinnahme'] },
+    fix: { n: 'Fixkosten', eins: 'Fixkosten', kat: ['Miete', 'Strom', 'Heizung', 'Internet', 'Handy', 'Versicherung', 'Abo', 'Mobilität', 'Kinder'] },
+    alltag: { n: 'Alltag', eins: 'Alltagsausgabe', kat: ['Lebensmittel', 'Drogerie', 'Freizeit', 'Kleidung', 'Restaurant', 'Tanken'] },
+    schuld: { n: 'Schulden und Verpflichtungen', eins: 'Schuld oder Verpflichtung', kat: ['Kredit', 'Ratenkauf', 'Dispo', 'Privat geliehen', 'Unterhalt', 'Steuer'] },
+    ziel: { n: 'Sparziele', eins: 'Sparziel', kat: ['Notgroschen', 'Urlaub', 'Auto', 'Wohnung', 'Altersvorsorge'] },
+  };
+  const RHYTHMUS = [['woche', 'Woche', 52 / 12], ['monat', 'Monat', 1], ['quartal', 'Quartal', 1 / 3], ['halbjahr', 'Halbjahr', 1 / 6], ['jahr', 'Jahr', 1 / 12]];
+  const monatlich = (e) => (e.d.betrag || 0) * (RHYTHMUS.find((r) => r[0] === e.d.rhythmus)?.[2] ?? 1);
+  const euro = (c) => (c / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+  function dauer(m) { const j = Math.floor(m / 12), r = m % 12; return [j && `${j} ${j === 1 ? 'Jahr' : 'Jahre'}`, r && `${r} ${r === 1 ? 'Monat' : 'Monate'}`].filter(Boolean).join(' und ') || 'weniger als 1 Monat'; }
+  /* Monate bis zur Tilgung bei gleichbleibender Rate; Infinity, wenn die Rate die Zinsen nicht deckt */
+  function laufzeit(rest, rate, zins) {
+    if (!(rest > 0)) return 0; if (!(rate > 0)) return Infinity;
+    const i = (zins || 0) / 1200; if (!i) return Math.ceil(rest / rate - 1e-9);
+    return rate <= rest * i ? Infinity : Math.ceil(-Math.log(1 - rest * i / rate) / Math.log(1 + i) - 1e-9);
+  }
+  function uebersicht(l) {
+    const s = (g) => l.filter((e) => e.d.gruppe === g).reduce((a, e) => a + monatlich(e), 0), r = Object.fromEntries(Object.keys(GRUPPEN).map((g) => [g, s(g)]));
+    r.aus = r.fix + r.alltag + r.schuld + r.ziel; r.rest = r.einnahme - r.aus;
+    r.verzicht = l.filter((e) => e.d.verzichtbar && ['fix', 'alltag'].includes(e.d.gruppe)).reduce((a, e) => a + monatlich(e), 0);
+    r.schulden = l.filter((e) => e.d.gruppe === 'schuld').reduce((a, e) => a + (e.d.rest || 0), 0);
+    return r;
+  }
+  function zusatz(e) {
+    const d = e.d, m = monatlich(e);
+    if (d.gruppe === 'schuld' && d.rest) { const n = laufzeit(d.rest, m, d.zins); return `Noch ${euro(d.rest)}. ${n === Infinity ? '<span class="warn">Die Rate deckt die Zinsen nicht.</span>' : `Abbezahlt in etwa ${dauer(n)}.`}`; }
+    if (d.gruppe === 'ziel' && d.ziel) {
+      const offen = Math.max(0, d.ziel - (d.gespart || 0)), n = laufzeit(offen, m, 0), p = Math.min(100, Math.round((d.gespart || 0) / d.ziel * 100)); let t = offen ? (n === Infinity ? 'Noch keine Sparrate.' : `Erreicht in etwa ${dauer(n)}.`) : 'Ziel erreicht.';
+      if (offen && d.bis) { const mon = Math.max(1, Math.round(U.tage(U.iso(), d.bis) / 30.44)); if (n > mon) t += ` Bis ${U.tag(d.bis)} wären ${euro(Math.ceil(offen / mon))} im Monat nötig.`; }
+      return `${euro(d.gespart || 0)} von ${euro(d.ziel)}. ${t}<span class="balken"><i style="width:${p}%"></i></span>`;
+    }
+    return d.verzichtbar ? '<span class="verz">Verzichtbar</span>' : '';
+  }
+  const zeile = (e) => `<li class="zeile"><button class="mitte" data-a="geld" data-id="${e.id}"><b>${U.esc(e.d.name)}</b><span class="neben">${U.esc(e.d.kategorie)} ${U.mit(e)}</span><span>${zusatz(e)}</span></button><span class="betrag">${euro(monatlich(e))}${e.d.rhythmus !== 'monat' ? `<small>${euro(e.d.betrag || 0)} je ${RHYTHMUS.find((r) => r[0] === e.d.rhythmus)?.[1] || 'Monat'}</small>` : ''}</span></li>`;
+  K.seite('geld', () => {
+    const l = U.liste('geld'), r = uebersicht(l);
+    const neu = `<div class="reihe eng">${Object.entries(GRUPPEN).map(([g, x]) => `<button class="knopf still" data-a="geld" data-g="${g}">${U.icon('plus')}${x.eins}</button>`).join('')}</div>`;
+    if (!l.length) return `<div class="leer"><h2>Was bleibt im Monat übrig?</h2><p>Trage zuerst dein Einkommen ein, dann die Fixkosten. Den Rest rechnet die App.</p></div>${neu}`;
+    const basis = Math.max(r.einnahme, r.aus, 1), teile = [['fix', 'Fixkosten'], ['alltag', 'Alltag'], ['schuld', 'Schulden'], ['ziel', 'Sparen']].filter(([g]) => r[g] > 0);
+    return `<div class="geldkopf"><p>${r.rest >= 0 ? 'Im Monat verfügbar' : 'Im Monat fehlen'}</p><p class="summe">${euro(Math.abs(r.rest))}</p><div class="stapel" aria-hidden="true">${teile.map(([g]) => `<i class="t-${g}" style="width:${r[g] / basis * 100}%"></i>`).join('')}</div>
+      <dl><div><dt>Einkünfte</dt><dd>${euro(r.einnahme)}</dd></div>${teile.map(([g, n]) => `<div><dt><i class="t-${g}"></i>${n}</dt><dd>${euro(r[g])}</dd></div>`).join('')}</dl></div>
+      ${r.verzicht || r.schulden ? `<div class="fakten">${r.verzicht ? `<p><b>${euro(r.verzicht)}</b> im Monat könntest du sparen, wenn du auf alles als verzichtbar Markierte verzichtest. Das sind ${euro(r.verzicht * 12)} im Jahr.</p>` : ''}${r.schulden ? `<p><b>${euro(r.schulden)}</b> Schulden sind insgesamt noch offen.</p>` : ''}</div>` : '<p class="hinweis">Markiere Posten als verzichtbar, um dein Sparpotenzial zu sehen.</p>'}
+      ${neu}<div class="spalten">${Object.entries(GRUPPEN).map(([g, x]) => { const t = l.filter((e) => e.d.gruppe === g).sort((a, b) => monatlich(b) - monatlich(a)); return t.length ? `<section><div class="kopf"><h2>${x.n}</h2><span class="neben">${euro(r[g])}</span></div><ul class="liste">${t.map(zeile).join('')}</ul></section>` : ''; }).join('')}</div>
+      <p class="ruhig">Alle Werte auf den Monat umgerechnet. Die Laufzeiten sind Näherungen ohne Gebühren und ersetzen keine Beratung.</p>`;
+  });
+  K.aktion('geld', (el) => {
+    const e = el.dataset.id && S.hole(el.dataset.id), g = e ? (Object.hasOwn(GRUPPEN, e.d.gruppe) ? e.d.gruppe : 'fix') : el.dataset.g, d = e?.d || { rhythmus: 'monat' }, x = GRUPPEN[g];
+    U.formular({ titel: e ? d.name : x.eins, eintrag: e, sichtbar: true, felder: [
+      { n: 'name', l: 'Bezeichnung', wert: d.name, pflicht: true }, { n: 'kategorie', l: 'Kategorie', typ: 'auswahl', wert: d.kategorie || x.kat[0], optionen: [...x.kat, ...S.alle('geld').filter((y) => y.d.gruppe === g).map((y) => y.d.kategorie)] },
+      { n: 'betrag', l: { schuld: 'Rate in Euro', ziel: 'Sparrate in Euro' }[g] || 'Betrag in Euro', typ: 'betrag', wert: d.betrag ?? '', pflicht: true }, { n: 'rhythmus', l: 'Je', typ: 'wahl', wert: d.rhythmus, optionen: RHYTHMUS },
+      ...(g === 'schuld' ? [{ n: 'rest', l: 'Restschuld in Euro', typ: 'betrag', wert: d.rest ?? '', hilfe: 'Leer lassen bei laufenden Verpflichtungen' }, { n: 'zins', l: 'Zinssatz pro Jahr in %', typ: 'zahl', wert: d.zins ?? '' }] : []),
+      ...(g === 'ziel' ? [{ n: 'ziel', l: 'Zielbetrag in Euro', typ: 'betrag', wert: d.ziel ?? '', pflicht: true }, { n: 'gespart', l: 'Schon gespart in Euro', typ: 'betrag', wert: d.gespart ?? '' }, { n: 'bis', l: 'Wunschtermin', typ: 'date', wert: d.bis }] : []),
+      ...(g === 'fix' || g === 'alltag' ? [{ n: 'verzichtbar', l: 'Darauf könnte ich verzichten', typ: 'haken', wert: d.verzichtbar }] : [])],
+      speichern: (w, raum) => S.sichere('geld', { ...w, gruppe: g }, { id: e?.id, raum }) });
+  });
+  K.melde('geld', { laufzeit, uebersicht, euro, dauer });
+})(window.Konnektor);
+
+/* Anmelden, Konto anlegen, Sicherung, Passphrase, Kontoeinstellungen. */
+(function (K) {
+  const U = K.ui, S = K.speicher;
+  const NEU = [{ n: 'name', l: 'Dein Name', pflicht: true, max: 24, auto: 'nickname', hilfe: 'So sehen dich verbundene Personen.' },
+    { n: 'pass', l: 'Passphrase', typ: 'password', pflicht: true, auto: 'new-password', hilfe: 'Mindestens 10 Zeichen, am besten vier zufällige Wörter.' },
+    { n: 'pass2', l: 'Passphrase wiederholen', typ: 'password', pflicht: true, auto: 'new-password' }];
+  let modus = null;
+  function pruefePass(a, b) {
+    if (a.length < 10) throw new Error('Die Passphrase braucht mindestens 10 Zeichen.');
+    if (a !== b) throw new Error('Die beiden Passphrasen sind verschieden.');
+  }
+  function zeichne() {
+    const ks = S.konten(), z = U.$('#start-inhalt'), neu = modus === 'neu' || !ks.length;
+    const einspielen = '<button class="link" data-a="einspielen">Sicherung einlesen</button>';
+    if (neu) {
+      z.innerHTML = `<h2>Konto anlegen</h2><p>Alles bleibt verschlüsselt auf diesem Gerät. Die Passphrase kann niemand zurücksetzen, bewahre sie sicher auf.</p>${U.formularHtml(NEU, 'Konto anlegen')}<div class="reihe">${ks.length ? '<button class="link" data-a="zum-login">Zurück zur Anmeldung</button>' : ''}${einspielen}</div>`;
+      U.verdrahte(z.querySelector('form'), NEU, async (w) => { pruefePass(w.pass, w.pass2); await S.legeAn(w.name, w.pass); modus = null; K.sende('angemeldet'); });
+    } else {
+      const f = [{ n: 'konto', l: 'Konto', typ: 'wahl', wert: ks.at(-1).id, optionen: ks.map((k) => [k.id, k.name]) }, { n: 'pass', l: 'Passphrase', typ: 'password', pflicht: true, auto: 'current-password' }];
+      z.innerHTML = `<h2>Willkommen zurück</h2>${U.formularHtml(f, 'Öffnen')}<div class="reihe"><button class="link" data-a="neues-konto">Weiteres Konto anlegen</button>${einspielen}</div>`;
+      U.verdrahte(z.querySelector('form'), f, async (w) => { if (!w.konto) throw new Error('Wähle ein Konto.'); await S.entsperre(w.konto, w.pass); K.sende('angemeldet'); });
+    }
+  }
+  function sperren(grund) {
+    if (!S.offen()) return;
+    S.sperre(); document.querySelectorAll('dialog').forEach((d) => d.close());
+    U.setzeBereich('alle'); K.sende('gesperrt'); if (grund) U.meldung(grund);
+  }
+  const waehleDatei = (accept) => new Promise((r) => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => r(i.files[0]); i.click(); });
+  async function sichern() {
+    const ok = await U.gibDatei(`miteinander-sicherung-${U.iso()}.json`, await S.sicherung(), 'application/json');
+    if (ok) U.meldung('Sicherung ausgegeben. Zum Öffnen brauchst du deine Passphrase.'); return ok;
+  }
+  K.aktion('neues-konto', () => { modus = 'neu'; zeichne(); });
+  K.aktion('zum-login', () => { modus = null; zeichne(); });
+  K.aktion('sperren', () => sperren());
+  K.aktion('sichern', sichern);
+  K.aktion('einspielen', async () => {
+    const d = await waehleDatei('.json,application/json'); if (!d) return;
+    const { tresor, vorhanden } = S.pruefeSicherung(await d.text());
+    if (vorhanden && !await U.frage('Konto ersetzen?', `„${tresor.name}“ gibt es auf diesem Gerät schon. Der Stand auf dem Gerät wird durch die Sicherung${tresor.stand ? ' vom ' + new Date(tresor.stand).toLocaleString('de-DE') : ''} ersetzt.`, 'Ersetzen')) return;
+    S.spieleEin(tresor); modus = null; zeichne(); U.meldung('Sicherung eingelesen. Öffne das Konto mit deiner Passphrase.');
+  });
+  K.aktion('passwechsel', () => U.formular({ titel: 'Passphrase ändern', knopf: 'Ändern', felder: [{ n: 'alt', l: 'Bisherige Passphrase', typ: 'password', pflicht: true, auto: 'current-password' }, { n: 'neu', l: 'Neue Passphrase', typ: 'password', pflicht: true, auto: 'new-password' }, { n: 'neu2', l: 'Neue Passphrase wiederholen', typ: 'password', pflicht: true, auto: 'new-password' }],
+    speichern: async (w) => { pruefePass(w.neu, w.neu2); await S.wechslePassphrase(w.alt, w.neu); U.meldung('Passphrase geändert. Ältere Sicherungen öffnen sich weiter mit der alten.'); } }));
+  K.aktion('konto-weg', async () => {
+    if (!await U.frage('Konto von diesem Gerät löschen?', 'Alle Einträge und dein Schlüssel werden endgültig entfernt. Ohne Sicherung lässt sich das nicht rückgängig machen.', 'Endgültig löschen')) return;
+    await S.loescheKonto(); K.sende('gesperrt'); U.meldung('Konto gelöscht.');
+  });
+  K.seite('konto', () => `<div class="spalten"><section><div class="kopf"><h2>${U.esc(S.ich().name)}</h2></div>
+    <ul class="menue"><li><button data-a="kontakte">${U.icon('wir')}QR-Code und Verbindungen</button></li><li><button data-a="sichern">${U.icon('teilen')}Verschlüsselte Sicherung ausgeben</button></li><li><button data-a="passwechsel">${U.icon('schloss')}Passphrase ändern</button></li><li><button data-a="sperren">${U.icon('zu')}Abmelden</button></li></ul>
+    <p class="ruhig">Sichere regelmäßig. Löschst du die Browserdaten, sind auch die Einträge der App weg.</p></section>
+    <section><div class="kopf"><h2>Version ${K.VERSION}</h2></div><div id="update">${K.update.kasten()}</div></section>
+    <section><div class="kopf"><h2>So ist die App geschützt</h2></div><p>Auf dem Gerät: AES-256, Schlüssel aus deiner Passphrase. Pakete lassen sich nur mit den Schlüsseln der beiden verbundenen Konten öffnen. Sichtbar bleibt nur dein Kontoname auf dem Anmeldebildschirm.</p><p>Wer deinen privaten Schlüssel und deine Passphrase kennt, könnte auch frühere Pakete lesen.</p><button class="knopf gefahr" data-a="konto-weg">Konto von diesem Gerät löschen</button></section></div>`);
+  K.melde('konto', { zeichne, sperren, sichern, waehleDatei });
+})(window.Konnektor);
+
+/* Verbinden per QR-Code und verschlüsselte Pakete austauschen. */
+(function (K) {
+  const U = K.ui, S = K.speicher;
+  const wann = (t) => t ? new Date(t).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : 'noch nie';
+  K.seite('kontakte', () => {
+    const ks = S.kontakte();
+    return `<div class="zwei"><section class="qrkarte"><h2>Dein QR-Code</h2><div class="qr">${K.qr.svg(K.krypto.karte(S.ich()))}</div><p>Zeig ihn der anderen Person und scanne danach ihren Code. Erst wenn beide gescannt haben, könnt ihr Pakete austauschen.</p><div class="reihe"><button class="knopf" data-a="scannen">Code scannen</button><button class="knopf still" data-a="karte-teilen">Meinen Code als Text</button></div></section>
+      <section><div class="kopf"><h2>Verbunden mit</h2><button class="knopf still" data-a="einlesen">Paket einlesen</button></div>
+      ${ks.length ? `<ul class="wuensche">${ks.map((k) => `<li class="wunsch"><h3>${U.esc(k.name)}</h3><p class="neben">Zuletzt gesendet: ${wann(k.ausgang)}<br>Zuletzt eingelesen: ${wann(k.eingang)}</p>${k.offen ? '<p class="status s-offen">Neue Änderungen zum Senden</p>' : ''}<div class="reihe"><button class="knopf" data-a="sende" data-id="${k.id}">Paket senden</button><button class="knopf still" data-a="pruefnummer" data-id="${k.id}">Prüfen</button><button class="knopf still" data-a="trennen" data-id="${k.id}">Trennen</button></div></li>`).join('')}</ul>` : '<p class="ruhig">Noch niemand. Scanne den Code der anderen Person.</p>'}
+      <p class="ruhig">Ein Paket enthält nur, was du mit dieser Person teilst. Du kannst es über jeden Messenger, per Mail oder AirDrop verschicken.</p></section></div>`;
+  });
+  async function verbinde(text) {
+    const k = await S.neuerKontakt(await K.krypto.leseKarte(text));
+    U.meldung(`Verbunden mit ${k.name}. Lass jetzt auch deinen Code scannen.`); return k;
+  }
+  async function scannen() {
+    let strom = null, uhr = null, zu = false;
+    const stopp = () => { zu = true; clearTimeout(uhr); strom?.getTracks().forEach((t) => t.stop()); };
+    const d = U.dialog('Code scannen', `<div class="kamera"><video playsinline muted></video><p id="kam-text" role="status">Kamera wird gestartet …</p></div><div class="reihe"><button type="button" class="knopf still" id="kam-foto">Foto auswählen</button></div>
+      <form id="kam-form"><div class="feld"><label for="kam-code">Oder Code als Text einfügen</label><textarea id="kam-code" rows="3" autocomplete="off"></textarea></div><p class="formfehler" role="alert"></p><button class="knopf">Verbinden</button></form>`, { beiZu: stopp });
+    const fehler = (t) => { d.querySelector('.formfehler').textContent = t; }, video = d.querySelector('video');
+    const nimm = async (t) => { try { await verbinde(t); d.close(); return true; } catch (f) { fehler(f.message); return false; } };
+    d.querySelector('form').onsubmit = (e) => { e.preventDefault(); nimm(d.querySelector('#kam-code').value); };
+    d.querySelector('#kam-foto').onclick = async () => {
+      const f = await K.konto.waehleDatei('image/*'); if (!f) return;
+      try {
+        const b = await createImageBitmap(f); let t = null;
+        for (const max of [900, 1500, 500]) if ((t = lies(b, b.width, b.height, max))) break;
+        if (t) await nimm(t); else fehler('Auf dem Foto ist kein lesbarer QR-Code. Fotografiere ihn gerade und formatfüllend.');
+      } catch { fehler('Das Bild lässt sich nicht öffnen.'); }
+    };
+    const status = d.querySelector('#kam-text');
+    try {
+      strom = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } });
+      if (zu) return strom.getTracks().forEach((t) => t.stop());
+      video.srcObject = strom; await video.play(); status.textContent = 'Halte den QR-Code ins Bild.';
+    } catch { d.querySelector('.kamera').classList.add('aus'); status.textContent = 'Kein Zugriff auf die Kamera. Nutze ein Foto oder füge den Code als Text ein.'; return; }
+    let letzter = '';
+    const suche = async () => {
+      if (zu) return;
+      try { const t = video.videoWidth && lies(video, video.videoWidth, video.videoHeight, 640); if (t && t !== letzter) { letzter = t; if (await nimm(t)) return; } } catch (f) { console.error(f); }
+      if (!zu) uhr = setTimeout(suche, 160);
+    };
+    suche();
+  }
+  const flaeche = document.createElement('canvas');
+  function lies(quelle, b, h, max) {
+    const f = Math.min(1, max / Math.max(b, h)); flaeche.width = Math.round(b * f); flaeche.height = Math.round(h * f);
+    const c = flaeche.getContext('2d', { willReadFrequently: true }); c.drawImage(quelle, 0, 0, flaeche.width, flaeche.height);
+    return K.qrlesen.lese(c.getImageData(0, 0, flaeche.width, flaeche.height));
+  }
+  async function kopiere(t) { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } }
+  function zeigeText(titel, erkl, t) {
+    const d = U.dialog(titel, `<p>${U.esc(erkl)}</p><div class="feld"><label for="z-text">Text</label><textarea id="z-text" rows="5" readonly></textarea></div>`); const a = d.querySelector('textarea'); a.value = t; a.select();
+  }
+  async function sende(k) {
+    const stand = S.fuerRaum(k.raum), paket = await K.krypto.packe(S.ich(), k, { eintraege: stand }), n = stand.filter((e) => !e.d.weg).length;
+    const d = U.dialog(`Paket für ${k.name}`, `<p>${n === 1 ? 'Ein geteilter Eintrag' : n + ' geteilte Einträge'}, verschlüsselt für ${U.esc(k.name)}. Private Einträge sind nicht enthalten.</p><div class="reihe"><button type="button" class="knopf" id="p-datei">Als Datei senden</button><button type="button" class="knopf still" id="p-text">Als Text kopieren</button></div>`);
+    const fertig = async () => { k.offen = false; k.ausgang = Date.now(); d.close(); await S.speichere(); K.sende('daten'); U.meldung(`${k.name} liest das Paket unter „Verbindungen“ ein.`); };
+    const melde = (f) => U.meldung(f.message, true);
+    d.querySelector('#p-datei').onclick = async () => { try { if (await U.gibDatei(`miteinander-paket-${U.iso()}.txt`, paket)) await fertig(); } catch (f) { melde(f); } };
+    d.querySelector('#p-text').onclick = async () => { try { const ok = await kopiere(paket); await fertig(); if (!ok) zeigeText('Paket als Text', 'Kopiere den ganzen Text und sende ihn.', paket); } catch (f) { melde(f); } };
+  }
+  async function liesPaket(text) {
+    const p = K.krypto.lesePaketkopf(text); if (!p) throw new Error('Darin steckt kein vollständiges Paket aus dieser App.');
+    if (p.von === S.ich().id) throw new Error('Dieses Paket hast du selbst erstellt. Lies das Paket der anderen Person ein.');
+    const k = S.kontakte().find((x) => x.id === p.von); if (!k) throw new Error('Mit dieser Person bist du noch nicht verbunden. Scanne zuerst ihren QR-Code.');
+    const e = await S.mische(k, (await K.krypto.entpacke(S.ich(), k, p))?.eintraege);
+    return `Von ${k.name}: ${e.neu} neu, ${e.geaendert} geändert${e.abgelehnt ? `, ${e.abgelehnt} ungültige übersprungen` : ''}.`;
+  }
+  K.aktion('scannen', scannen);
+  K.aktion('karte-teilen', async () => { const t = K.krypto.karte(S.ich()); if (await kopiere(t)) U.meldung('Code kopiert. Vergleicht danach unter „Prüfen“ eure Nummern.'); else zeigeText('Dein Code', 'Kopiere den Text und sende ihn.', t); });
+  K.aktion('sende', (el) => sende(S.kontakte().find((k) => k.id === el.dataset.id)));
+  K.aktion('einlesen', () => {
+    const d = U.dialog('Paket einlesen', `<div class="reihe"><button type="button" class="knopf" id="e-datei">Datei auswählen</button></div><form><div class="feld"><label for="e-text">Oder Text einfügen</label><textarea id="e-text" rows="5" autocomplete="off"></textarea></div><p class="formfehler" role="alert"></p><button class="knopf still">Text einlesen</button></form>`);
+    const nimm = async (t) => { try { const m = await liesPaket(t); d.close(); U.meldung(m); } catch (f) { d.querySelector('.formfehler').textContent = f.message; } };
+    d.querySelector('form').onsubmit = (e) => { e.preventDefault(); nimm(d.querySelector('textarea').value); };
+    d.querySelector('#e-datei').onclick = async () => { const f = await K.konto.waehleDatei('.txt,text/plain'); if (f) nimm(await f.text()); };
+  });
+  K.aktion('pruefnummer', async (el) => {
+    const k = S.kontakte().find((x) => x.id === el.dataset.id), n = await K.krypto.sicherheitsnummer(S.ich().pub, k.pub);
+    U.dialog('Verbindung prüfen', `<p>Vergleicht diese Nummer persönlich oder am Telefon. Steht bei ${U.esc(k.name)} dieselbe, ist eure Verbindung echt.</p><p class="nummer">${n}</p>`);
+  });
+  K.aktion('trennen', async (el) => {
+    const k = S.kontakte().find((x) => x.id === el.dataset.id);
+    if (!await U.frage(`Von ${k.name} trennen?`, `Alle mit ${k.name} geteilten Einträge verschwinden von diesem Gerät. ${k.name} behält die eigene Kopie. Private Einträge bleiben.`, 'Trennen')) return;
+    U.setzeBereich('alle'); await S.entferneKontakt(k.id); U.meldung(`Verbindung zu ${k.name} getrennt.`);
+  });
+  K.melde('kontakte', { liesPaket, verbinde, lies });
+})(window.Konnektor);
+
+/* Update: vergleicht version.json am Herkunftsort und installiert erst nach Bestätigung. */
+(function (K) {
+  const U = K.ui, imWeb = /^https?:$/.test(location.protocol); let neu = null, laeuft = false;
+  const neuer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+  function kasten() {
+    if (!imWeb) return '<p>Du nutzt die App als einzelne Datei. Für ein Update öffnest du die neue Datei am selben Ort und mit demselben Browser. Gib vorher eine Sicherung aus.</p><button class="knopf still" data-a="sichern">Sicherung ausgeben</button>';
+    if (!neu) return '<button class="knopf still" data-a="update-suchen">Nach Update suchen</button>';
+    return `<p><b>Version ${U.esc(neu.version)} ist da.</b></p><ul>${neu.neu.map((n) => `<li>${U.esc(n)}</li>`).join('')}</ul><p>Deine Daten bleiben erhalten. Eine Sicherung vorher schadet nie.</p><div class="reihe"><button class="knopf" data-a="update-los">Jetzt aktualisieren</button><button class="knopf still" data-a="sichern">Sicherung ausgeben</button></div>`;
+  }
+  async function suche() {
+    const a = await fetch('version.json', { cache: 'no-store' }); if (!a.ok) throw new Error();
+    const v = await a.json(); if (!/^\d+\.\d+\.\d+$/.test(v.version)) throw new Error();
+    neu = neuer(v.version, K.VERSION) ? { version: v.version, neu: Array.isArray(v.neu) ? v.neu : [] } : null; return neu;
+  }
+  K.aktion('update-suchen', async () => {
+    try { if (await suche()) K.sende('daten'); else U.meldung('Du hast die neueste Version.'); } catch { U.meldung('Die Suche hat nicht geklappt. Bist du online?', true); }
+  });
+  K.aktion('update-los', async () => {
+    const r = await navigator.serviceWorker?.getRegistration(); if (!r) return location.reload();
+    laeuft = true; U.meldung('Update wird geladen …'); await r.update();
+    const w = r.waiting || r.installing; if (!w) { laeuft = false; throw new Error('Das Update ist noch nicht bereit. Versuche es in ein paar Minuten erneut.'); }
+    const los = () => w.postMessage('aktivieren'); if (w.state === 'installed') los(); else w.addEventListener('statechange', () => { if (w.state === 'installed') los(); if (w.state === 'redundant') { laeuft = false; U.meldung('Das Update konnte nicht geladen werden.', true); } });
+  });
+  if (imWeb && 'serviceWorker' in navigator && document.querySelector('link[rel=manifest]')) {
+    navigator.serviceWorker.register('sw.js').catch((f) => console.warn('Offline-Modus nicht verfügbar', f));
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (laeuft) location.reload(); });
+  }
+  K.bei('angemeldet', () => { if (imWeb) suche().then((n) => n && U.meldung(`Version ${n.version} ist da.`, false, 'Ansehen', () => K.fuehreAus('seite', { dataset: { w: 'konto' } })), () => {}); });
+  K.melde('update', { kasten, neuer });
+})(window.Konnektor);
+
+/* Startseite: was heute zählt, aus allen Bereichen. */
+(function (K) {
+  const U = K.ui, S = K.speicher;
+  K.seite('heute', () => {
+    const h = U.iso(), t = K.planen.termineAm(h), a = K.planen.sortiert(U.liste('aufgabe').filter((x) => !x.d.fertig && x.d.faellig && x.d.faellig <= h));
+    const ich = S.ich().id, w = U.liste('wunsch').filter((x) => (x.d.fuer === ich && ['offen', 'angenommen'].includes(x.d.status)) || (x.von === ich && x.d.status === 'erledigt'));
+    const melden = S.kontakte().filter((k) => K.wir.dran(k)?.faellig), senden = S.kontakte().filter((k) => k.offen);
+    const demn = Array.from({ length: 7 }, (_, i) => U.plus(h, i + 1)).map((s) => [s, K.planen.termineAm(s)]).filter(([, l]) => l.length);
+    const std = new Date().getHours(), gruss = std < 5 ? 'Gute Nacht' : std < 11 ? 'Guten Morgen' : std < 18 ? 'Hallo' : 'Guten Abend';
+    return `<div class="gruss"><h2>${gruss}, ${U.esc(S.ich().name)}</h2><p>${t.length || a.length ? `Heute ${[t.length && `${t.length} ${t.length === 1 ? 'Termin' : 'Termine'}`, a.length && `${a.length} ${a.length === 1 ? 'Aufgabe' : 'Aufgaben'}`].filter(Boolean).join(' und ')}.` : 'Heute steht nichts an.'}</p>
+      <div class="reihe eng"><button class="knopf hell" data-a="aufgabe" data-tag="${h}">${U.icon('plus')}Aufgabe</button><button class="knopf rand" data-a="termin">${U.icon('plus')}Termin</button><button class="knopf rand" data-a="tagebuch">${U.icon('plus')}Tagebuch</button></div></div>
+      ${melden.map((k) => `<div class="dran faellig"><p>Melde dich mal wieder bei ${U.esc(k.name)}.</p><button class="knopf still" data-a="zu-person" data-w="${k.raum}">Ansehen</button></div>`).join('')}
+      ${senden.map((k) => `<div class="dran"><p>Änderungen für ${U.esc(k.name)} warten auf den Versand.</p><button class="knopf still" data-a="sende" data-id="${k.id}">Paket senden</button></div>`).join('')}
+      <div class="spalten">${t.length || a.length ? `<section><div class="kopf"><h2>Heute</h2></div><ul class="liste">${t.map((x) => K.planen.terminZeile(x, t)).join('')}${a.map(K.planen.aufgabeZeile).join('')}</ul></section>` : ''}
+      ${w.length ? `<section><div class="kopf"><h2>Wünsche</h2></div><ul class="wuensche">${w.map(K.wir.wunschKarte).join('')}</ul></section>` : ''}
+      ${demn.length ? `<section><div class="kopf"><h2>Nächste sieben Tage</h2></div>${demn.map(([s, l]) => `<h3 class="tagkopf">${U.tag(s)}</h3><ul class="liste">${l.map((x) => K.planen.terminZeile(x, l)).join('')}</ul>`).join('')}</section>` : ''}</div>
+      ${!S.kontakte().length ? '<div class="leer"><p>Gemeinsam geht mehr: Verbinde dich per QR-Code mit einem Freund oder deinem Partner.</p><button class="knopf" data-a="kontakte">QR-Code zeigen</button></div>' : ''}`;
+  });
+})(window.Konnektor);
+
+/* Start: Navigation, Klickverteilung, automatische Sperre. */
+(function (K) {
+  const U = K.ui, S = K.speicher, SPERRE_NACH = 10 * 60e3;
+  const NAV = [['heute', 'Heute'], ['planen', 'Planen'], ['notizen', 'Notizen'], ['wir', 'Wir'], ['geld', 'Geld']], TITEL = { ...Object.fromEntries(NAV), kontakte: 'Verbindungen', konto: 'Konto' };
+  let seite = 'heute', verborgen = 0;
+  function zeichne() {
+    if (!S.offen()) return;
+    const fokus = document.activeElement?.closest?.('#seite [data-a]'), marke = fokus && ['a', 'id', 'w', 'g'].map((k) => fokus.dataset[k] ? `[data-${k}="${CSS.escape(fokus.dataset[k])}"]` : '').join('');
+    U.$('#titel').textContent = TITEL[seite];
+    U.$('#bereich').innerHTML = ['heute', 'planen', 'notizen', 'geld'].includes(seite) ? U.bereichsleiste() : '';
+    U.$('#seite').innerHTML = K.zeichneSeite(seite);
+    U.$('#nav').innerHTML = NAV.map(([w, n]) => `<button data-a="seite" data-w="${w}"${w === seite ? ' aria-current="page"' : ''}>${U.icon(w)}<span>${n}</span></button>`).join('');
+    if (marke) U.$('#seite ' + marke)?.focus({ preventScroll: true });
+  }
+  function gehe(w) { if (!K.gibtSeite(w)) return; seite = w; zeichne(); scrollTo(0, 0); }
+  K.aktion('seite', (el) => gehe(el.dataset.w));
+  K.aktion('kontakte', () => gehe('kontakte'));
+  K.aktion('zu-person', (el) => { gehe('wir'); return K.fuehreAus('person', el); });
+  K.aktion('reiter', (el) => { K[el.dataset.g].setzeAnsicht(el.dataset.w); zeichne(); });
+  document.addEventListener('click', (e) => { const el = e.target.closest('[data-a]'); if (el) K.fuehreAus(el.dataset.a, el, e); });
+  K.bei('daten', zeichne);
+  K.bei('angemeldet', () => { document.body.className = 'drin'; U.$('#start-inhalt').innerHTML = ''; gehe('heute'); });
+  K.bei('gesperrt', () => { document.body.className = ''; seite = 'heute'; for (const i of ['#seite', '#nav', '#bereich']) U.$(i).innerHTML = ''; K.konto.zeichne(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) verborgen = Date.now(); else if (verborgen && Date.now() - verborgen > SPERRE_NACH) K.konto.sperren('Nach zehn Minuten im Hintergrund gesperrt.'); });
+  addEventListener('storage', (e) => { if (S.istEigenerTresor(e.key)) K.konto.sperren('Dieses Konto wurde in einem anderen Fenster geändert. Öffne es hier neu.'); });
+  if (!globalThis.crypto?.subtle) U.$('#start-inhalt').innerHTML = '<h2>Hier geht es nicht weiter</h2><p>Dieser Browser erlaubt an diesem Ort keine Verschlüsselung. Öffne die App über https oder als lokale Datei in einem aktuellen Browser.</p>';
+  else K.konto.zeichne();
+})(window.Konnektor);
+</script>
+</body>
+</html>
